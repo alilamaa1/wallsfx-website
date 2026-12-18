@@ -99,8 +99,7 @@ def header(active):
   <div class="container nav__inner">
     <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="drawer" aria-label="Open menu"><span></span></button>
     <a class="brand" href="index.html" aria-label="WallsFX home">
-      <img src="assets/img/logo-mark.svg" alt="" width="30" height="30">
-      <span>Walls<b>FX</b></span>
+      <picture><source srcset="assets/img/logo.webp" type="image/webp"><img class="brand__logo" src="assets/img/logo.png" alt="" width="476" height="132"></picture>
     </a>
     <nav class="nav__main" aria-label="Main">
       <ul class="nav__links" data-glide>
@@ -127,7 +126,7 @@ def header(active):
   <div class="drawer__backdrop" data-close></div>
   <div class="drawer__panel">
     <div class="drawer__head">
-      <span class="brand"><img src="assets/img/logo-mark.svg" alt="" width="26" height="26"><span>Walls<b>FX</b></span></span>
+      <span class="brand" role="img" aria-label="WallsFX"><picture><source srcset="assets/img/logo.webp" type="image/webp"><img class="brand__logo" src="assets/img/logo.png" alt="" width="476" height="132"></picture></span>
       <button class="drawer__close" type="button" data-close aria-label="Close menu">{ICONS["close"]}</button>
     </div>
     <div class="search search--drawer" data-search data-open>
@@ -174,8 +173,7 @@ def footer():
   <div class="container">
     <div class="footer__top">
       <div class="footer__about">
-        <a class="brand" href="index.html" aria-label="WallsFX home"><img src="assets/img/logo-mark.svg" alt="" width="30" height="30"><span>Walls<b>FX</b></span></a>
-        <p class="footer__slogan">Trade with Honesty</p>
+        <a class="brand brand--footer" href="index.html" aria-label="WallsFX home"><picture><source srcset="assets/img/logo.webp" type="image/webp"><img class="brand__logo" src="assets/img/logo.png" alt="" width="476" height="132"></picture></a>
         <p>Your premier financial partner in navigating global markets. Forex, stocks, commodities and indices from one account.</p>
         <div class="socials">
 {socials}
@@ -258,7 +256,7 @@ def page(meta, body):
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/img/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
