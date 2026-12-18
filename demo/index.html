@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WallsFX design demo</title>
+<meta name="claude:search" content="A design preview of a home page for WallsFX, a forex and multi-asset broker with offices in London, Beirut and Baalbek. Visitors see an animated candlestick chart, a market watchlist, three sign-up steps, office locations and a risk warning. Dark trading-terminal look with green and red price colours, like a broker landing page.">
+<meta name="description" content="Trade forex, stocks, commodities and indices from one WallsFX account, with a team in London, Beirut and Baalbek you can reach.">
+<meta property="og:title" content="WallsFX | Trade with Honesty">
+<meta property="og:description" content="Forex, stocks, commodities and indices from one account, with people behind it.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#0b0e11; --bg2:#121517; --raise:#171b1f; --line:#242a30; --line2:#333b43;
+  --ink:#eef1f3; --mute:#a3acb5; --faint:#808b96;
+  --up:#1fe08f; --up-ink:#04160d; --down:#ff5c63;
+  --r:12px; --max:1240px; --g:clamp(16px,5vw,48px);
+  --f:"Instrument Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16.5px/1.6 var(--f);overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+p{margin:0 0 1em}
+h1,h2,h3{margin:0;font-weight:640;letter-spacing:-.02em;line-height:1.05}
+h2{font-size:clamp(2rem,5vw,3.25rem);font-stretch:82%;letter-spacing:-.025em;max-width:16ch}
+h3{font-size:1.2rem;line-height:1.25;letter-spacing:-.01em}
+.num{font-variant-numeric:tabular-nums}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--g)}
+.lede{color:var(--mute);font-size:1.1rem;max-width:56ch}
+:focus-visible{outline:2px solid var(--up);outline-offset:3px;border-radius:4px}
+.skip{position:absolute;left:12px;top:-60px;z-index:99;background:var(--up);color:var(--up-ink);padding:10px 14px;border-radius:8px;font-weight:600}
+.skip:focus{top:12px}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:10px;font:600 1rem/1 var(--f);text-decoration:none;border:1px solid var(--line2);color:var(--ink);background:transparent;transition:background .2s,border-color .2s,transform .25s cubic-bezier(.2,.7,.1,1)}
+.btn:hover{border-color:var(--mute)}
+.btn.go{background:var(--up);border-color:var(--up);color:var(--up-ink)}
+.btn.go:hover{background:#4bf0aa}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+
+/* notice + nav */
+.note{background:var(--bg2);color:var(--mute);font-size:.84rem;text-align:center;padding:8px var(--g);border-bottom:1px solid var(--line)}
+header{position:sticky;top:0;z-index:20;background:rgba(11,14,17,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:24px;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:680;font-size:1.15rem;letter-spacing:-.02em;text-decoration:none}
+.logo svg{width:30px;height:30px}
+nav.links{display:flex;gap:24px;margin-left:auto}
+nav.links a{color:var(--mute);text-decoration:none;font-size:.95rem}
+nav.links a:hover{color:var(--ink)}
+.bar .btn{min-height:40px;padding:0 16px;font-size:.92rem}
+.login{color:var(--mute);text-decoration:none;font-size:.95rem}
+@media (max-width:900px){nav.links,.login{display:none}.bar .btn{margin-left:auto}}
+
+/* hero */
+.hero{position:relative;padding:clamp(40px,8vw,96px) 0 0;overflow:hidden}
+.hero .wrap{position:relative;z-index:2}
+h1{font-size:clamp(2.9rem,10.5vw,7.6rem);font-weight:660;font-stretch:76%;letter-spacing:-.035em;line-height:.92;max-width:11ch}
+.hero .lede{margin:28px 0 32px}
+.chart{position:relative;margin-top:clamp(32px,6vw,64px);height:clamp(260px,42vw,460px)}
+.chart canvas{width:100%;height:100%;display:block}
+@media (min-width:1000px){
+  .hero{padding-bottom:40px}
+  .chart{position:absolute;right:0;top:24px;bottom:150px;width:60%;height:auto;margin:0;z-index:1;-webkit-mask-image:linear-gradient(90deg,transparent,#000 42%);mask-image:linear-gradient(90deg,transparent,#000 42%)}
+  .hero .wrap{pointer-events:none}.hero .wrap a,.hero .wrap dl{pointer-events:auto}
+  .facts{margin-top:72px;background:var(--bg)}
+}
+.chart .cap{position:absolute;left:var(--g);bottom:14px;margin:0;font-size:.8rem;color:var(--faint)}
+@media (min-width:1000px){.chart .cap{left:auto;right:76px;bottom:6px}.hero .lede{max-width:40ch}}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.facts div{padding:22px var(--g) 22px 0}
+.facts dt{font-size:1.7rem;font-weight:620;font-stretch:80%;letter-spacing:-.02em}
+.facts dd{margin:2px 0 0;color:var(--mute);font-size:.92rem}
+@media (max-width:700px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.facts div:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+
+section{padding:clamp(72px,11vw,140px) 0}
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 48px;align-items:end;margin-bottom:48px}
+.head .lede{margin:0}
+@media (max-width:800px){.head{grid-template-columns:minmax(0,1fr)}}
+
+/* market board */
+.board{border-top:1px solid var(--line2)}
+.row{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,2fr) 160px 110px;gap:24px;align-items:center;padding:26px 0;border-bottom:1px solid var(--line);text-decoration:none;transition:background .2s}
+.row:hover{background:linear-gradient(90deg,transparent,var(--bg2) 20%,var(--bg2) 80%,transparent)}
+.row h3{font-size:clamp(1.5rem,3vw,2.1rem);font-stretch:80%;font-weight:620}
+.row .sub{display:block;color:var(--faint);font-size:.9rem;margin-top:4px}
+.row p{margin:0;color:var(--mute)}
+.row p b{display:block;color:var(--ink);font-weight:560;margin-bottom:2px}
+.row svg{width:100%;height:44px;overflow:visible}
+.row .px{text-align:right;font-size:1rem}
+.row .px span{display:block;font-size:.85rem}
+.up{color:var(--up)}.dn{color:var(--down)}
+.fine{color:var(--faint);font-size:.84rem;margin-top:14px}
+@media (max-width:800px){.row{grid-template-columns:minmax(0,1fr) 96px;gap:10px 16px}.row p{grid-column:1/-1;grid-row:2}.row svg{display:none}}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;counter-reset:s}
+.step{position:relative;padding:0 32px 0 0}
+.step .n{display:flex;align-items:center;gap:14px;margin-bottom:22px;font-size:.95rem;color:var(--mute)}
+.step .n b{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:1px solid var(--up);color:var(--up);font-weight:600}
+.step .n::after{content:"";flex:1;height:1px;background:var(--line2)}
+.step:last-child .n::after{display:none}
+.step h3{font-size:1.6rem;font-stretch:82%;margin-bottom:10px}
+.step p{color:var(--mute);margin:0}
+.ph{color:#f5c96b;background:rgba(245,201,107,.1);padding:1px 6px;border-radius:4px;font-size:.92em}
+@media (max-width:800px){.steps{grid-template-columns:minmax(0,1fr);gap:36px}.step{padding:0 0 0 58px}.step .n{position:absolute;left:0;top:-4px}.step .n::after{display:none}}
+
+/* why */
+.why{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.pillars{display:grid;gap:0}
+.pillar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 48px;padding:32px 0;border-top:1px solid var(--line2)}
+.pillar h3{font-size:clamp(1.8rem,4vw,2.8rem);font-stretch:78%;font-weight:600}
+.pillar p{margin:0;color:var(--mute);font-size:1.08rem;max-width:46ch}
+.values{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px;margin-top:72px;padding-top:32px;border-top:1px solid var(--line2)}
+.values h4{margin:0 0 8px;font-size:1rem;font-weight:620}
+.values p{margin:0;color:var(--mute);font-size:.95rem}
+.values-t{grid-column:1/-1;color:var(--faint);margin:0}
+@media (max-width:900px){.values{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.pillar,.values{grid-template-columns:minmax(0,1fr)}}
+
+/* platform */
+.plat{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;align-items:center}
+.plat ul{list-style:none;padding:0;margin:28px 0 32px}
+.plat li{padding:14px 0;border-top:1px solid var(--line)}
+.plat li b{display:block;font-weight:600}
+.plat li span{color:var(--mute);font-size:.95rem}
+.dash{border:1px solid var(--line2);border-radius:14px;background:var(--bg2);overflow:hidden}
+.dash .top{display:flex;justify-content:space-between;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line);font-size:.92rem}
+.dash .top b{font-weight:600}
+.dash .body{display:grid;grid-template-columns:minmax(0,1fr) 170px}
+.dash .mini{height:240px}
+.dash .mini canvas{width:100%;height:100%;display:block}
+.watch{border-left:1px solid var(--line);font-size:.86rem}
+.watch div{display:flex;justify-content:space-between;padding:9px 12px;border-bottom:1px solid var(--line)}
+.watch div span:first-child{color:var(--mute)}
+.ticket{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px}
+.ticket button{min-height:44px;border-radius:6px;border:0;font:600 .9rem/1.2 var(--f);cursor:pointer}
+.ticket .s{background:rgba(255,92,99,.14);color:var(--down)}
+.ticket .b{background:rgba(31,224,143,.14);color:var(--up)}
+@media (max-width:900px){.plat{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:520px){.dash .body{grid-template-columns:minmax(0,1fr)}.watch{border-left:0;border-top:1px solid var(--line)}}
+
+/* offices */
+.map{position:relative;margin:0 0 40px}
+.map svg{width:100%;height:auto;display:block}
+.pin .ring{fill:none;stroke:var(--up);stroke-width:2;transform-box:fill-box;transform-origin:center}
+.pin .core{fill:var(--up)}
+.pin text{fill:var(--ink);font:600 22px var(--f)}
+@media (prefers-reduced-motion:no-preference){.pin .ring{animation:p 2.8s ease-out infinite}.pin:nth-of-type(3) .ring{animation-delay:.9s}.pin:nth-of-type(4) .ring{animation-delay:1.8s}}
+@keyframes p{0%{transform:scale(1);opacity:.9}100%{transform:scale(3.2);opacity:0}}
+.offices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line2)}
+.office{padding:24px 24px 0 0}
+.office h3{font-size:1.5rem;font-stretch:80%;margin-bottom:8px}
+.office address{font-style:normal;color:var(--mute)}
+.office a{display:inline-block;margin-top:10px;color:var(--up);text-decoration:none;font-weight:560;min-height:44px;padding-top:10px}
+.office a:hover{text-decoration:underline}
+.contact{display:flex;flex-wrap:wrap;gap:12px 32px;margin-top:40px;font-size:1.1rem}
+.contact a{text-decoration:none;border-bottom:1px solid var(--line2)}
+@media (max-width:800px){.offices{grid-template-columns:minmax(0,1fr)}.office{padding:20px 0;border-bottom:1px solid var(--line)}}
+
+/* reviews */
+.reviews{border:1px dashed #6b5a2e;border-radius:var(--r);padding:28px;color:var(--mute)}
+.reviews b{color:#f5c96b}
+
+/* careers + cta */
+.careers{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px 48px;align-items:end;padding-top:40px;border-top:1px solid var(--line2)}
+.careers p{color:var(--mute);margin:16px 0 0;max-width:56ch}
+@media (max-width:800px){.careers{grid-template-columns:minmax(0,1fr)}}
+.final{position:relative;overflow:hidden;border-top:1px solid var(--line)}
+.final h2{font-size:clamp(3rem,11vw,8rem);font-stretch:76%;line-height:.9;letter-spacing:-.04em;max-width:none}
+.final .lede{margin:28px 0 32px}
+.final .risk{color:var(--faint);font-size:.88rem;margin:24px 0 0}
+
+/* footer */
+footer{border-top:1px solid var(--line);padding:56px 0 calc(40px + env(safe-area-inset-bottom));font-size:.94rem;color:var(--mute)}
+.fgrid{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:32px}
+footer h4{color:var(--ink);margin:0 0 12px;font-size:.95rem;font-weight:600}
+footer ul{list-style:none;padding:0;margin:0}
+footer li a{display:inline-block;padding:6px 0;text-decoration:none}
+footer li a:hover{color:var(--ink)}
+.social{display:flex;gap:8px;margin-top:16px}
+.social a{display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--line2);border-radius:10px}
+.social svg{width:18px;height:18px}
+.risk-full{margin-top:40px;padding-top:24px;border-top:1px solid var(--line);font-size:.86rem;line-height:1.65;max-width:110ch}
+.risk-full strong{color:var(--ink)}
+.legal{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:20px;font-size:.86rem}
+@media (max-width:800px){.fgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.fgrid>div:first-child{grid-column:1/-1}}
+
+/* sticky phone bar */
+.dock{display:none}
+@media (max-width:700px){
+  .dock{display:flex;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(11,14,17,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line)}
+  .dock .btn{flex:1}
+  footer{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<p class="note">Design preview for WallsFX. Charts and prices on this page are illustrative, not live market data.</p>
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#top" aria-label="WallsFX home">
+      <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0B0E11"/><rect x=".5" y=".5" width="31" height="31" rx="7.5" stroke="#1FE08F" stroke-opacity=".35"/><path d="M7 10l3.6 12L14 13l2 0 3.4 9L23 10" stroke="#1FE08F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="23" cy="10" r="1.8" fill="#1FE08F"/></svg>
+      WallsFX
+    </a>
+    <nav class="links" aria-label="Main">
+      <a href="#markets">Markets</a>
+      <a href="#how">How it works</a>
+      <a href="#why">Why WallsFX</a>
+      <a href="#offices">Offices</a>
+      <a href="https://alilamaa1.github.io/wallsfx-website/careers.html">Careers</a>
+    </nav>
+    <a class="login" href="https://alilamaa1.github.io/wallsfx-website/contact.html">Log in</a>
+    <a class="btn go" href="https://alilamaa1.github.io/wallsfx-website/contact.html">Open account</a>
+  </div>
+</header>
+
+<main id="main">
+<div class="hero" id="top">
+  <div class="wrap">
+    <h1>Trade the world's markets from one account.</h1>
+    <p class="lede">Currencies, shares, gold, oil and the major indices on one platform, with a team in London and Lebanon you can actually reach.</p>
+    <div class="btns">
+      <a class="btn go mag" href="https://alilamaa1.github.io/wallsfx-website/contact.html">Open account</a>
+      <a class="btn" href="#markets">Explore markets</a>
+    </div>
+  </div>
+  <div class="chart" aria-hidden="true">
+    <canvas id="hero"></canvas>
+    <p class="cap">XAU/USD, illustrative</p>
+  </div>
+  <div class="wrap">
+    <dl class="facts">
+      <div><dt class="num">4</dt><dd>Asset classes, one account</dd></div>
+      <div><dt class="num">3</dt><dd>Offices you can walk into</dd></div>
+      <div><dt>UK and Lebanon</dt><dd>Where our teams work</dd></div>
+      <div><dt><span class="ph">Regulator</span></dt><dd><span class="ph">[PLACEHOLDER: licence number]</span></dd></div>
+    </dl>
+  </div>
+</div>
+
+<section id="markets">
+  <div class="wrap">
+    <div class="head">
+      <h2>Four markets. One login.</h2>
+      <p class="lede">Move between currencies, companies, commodities and indices as the opportunity shifts, without opening a second account.</p>
+    </div>
+    <div class="board" id="board"></div>
+    <p class="fine">Prices and sparklines are illustrative.</p>
+  </div>
+</section>
+
+<section id="how" style="padding-top:0">
+  <div class="wrap">
+    <div class="head">
+      <h2>From sign-up to first trade in three steps</h2>
+      <p class="lede">Step one takes a few minutes. You can talk to us at any point.</p>
+    </div>
+    <ol class="steps" style="list-style:none;padding:0;margin:0 0 48px">
+      <li class="step"><div class="n"><b>1</b></div><h3>Register</h3><p>Complete a short application and verify your identity with a photo ID and proof of address. We check every account to keep your money safe.</p></li>
+      <li class="step"><div class="n"><b>2</b></div><h3>Fund</h3><p>Deposit using <span class="ph">[PLACEHOLDER: accepted payment methods]</span>. Your balance shows in your dashboard, ready to trade.</p></li>
+      <li class="step"><div class="n"><b>3</b></div><h3>Trade</h3><p>Pick a market, set your size, stop-loss and take-profit, and place your order. Our team is a call away if you want a second pair of eyes.</p></li>
+    </ol>
+    <a class="btn go" href="https://alilamaa1.github.io/wallsfx-website/contact.html">Register now</a>
+  </div>
+</section>
+
+<section class="why" id="why">
+  <div class="wrap">
+    <div class="head">
+      <h2>A broker built on people, not just a platform</h2>
+      <p class="lede">Plenty of brokers give you a login. We give you a team that knows the markets and knows your name.</p>
+    </div>
+    <div class="pillars" id="pillars"></div>
+    <div class="values" id="values"><p class="values-t">What we hold ourselves to</p></div>
+  </div>
+</section>
+
+<section id="platform">
+  <div class="wrap plat">
+    <div>
+      <h2>Everything you need on one screen</h2>
+      <ul>
+        <li><b>Live charts and watchlists</b><span>Candlesticks, timeframes and the markets you follow, side by side.</span></li>
+        <li><b>Built-in risk controls</b><span>Set stop-loss and take-profit levels on every order before you place it.</span></li>
+        <li><b>Desktop, web and mobile</b><span>Platform: <span class="ph">[PLACEHOLDER: platform name]</span></span></li>
+      </ul>
+      <a class="btn go" href="https://alilamaa1.github.io/wallsfx-website/contact.html">Open account</a>
+    </div>
+    <figure class="dash" style="margin:0" aria-label="Illustration of the WallsFX trading dashboard with simulated prices">
+      <div class="top"><b>XAU/USD Gold</b><span class="num" id="dpx">4,128.50</span></div>
+      <div class="body">
+        <div class="mini"><canvas id="mini"></canvas></div>
+        <div class="watch" id="watch"></div>
+      </div>
+      <div class="ticket"><button class="s" type="button">Sell <span class="num">4,128.35</span></button><button class="b" type="button">Buy <span class="num">4,128.65</span></button></div>
+    </figure>
+  </div>
+</section>
+
+<section id="offices" style="padding-top:0">
+  <div class="wrap">
+    <div class="head">
+      <h2>Offices in London and Lebanon</h2>
+      <p class="lede">Real addresses and real people. Visit, call or email us.</p>
+    </div>
+    <div class="map">
+      <svg viewBox="120 90 780 520" role="img" aria-label="Map marking WallsFX offices in London, Beirut and Baalbek">
+        <path d="M293 0h0M307 0h0M320 0h0M333 0h0M347 0h0M360 0h0M373 0h0M387 0h0M400 0h0M413 0h0M427 0h0M440 0h0M453 0h0M467 0h0M480 0h0M493 0h0M507 0h0M587 0h0M707 0h0M720 0h0M733 0h0M747 0h0M760 0h0M773 0h0M787 0h0M800 0h0M813 0h0M827 0h0M840 0h0M853 0h0M867 0h0M880 0h0M893 0h0M907 0h0M920 0h0M933 0h0M947 0h0M960 0h0M973 0h0M987 0h0M1000 0h0M307 16h0M320 16h0M333 16h0M347 16h0M360 16h0M373 16h0M387 16h0M400 16h0M413 16h0M427 16h0M440 16h0M453 16h0M467 16h0M480 16h0M493 16h0M507 16h0M600 16h0M613 16h0M627 16h0M640 16h0M653 16h0M667 16h0M680 16h0M693 16h0M707 16h0M720 16h0M733 16h0M747 16h0M760 16h0M773 16h0M787 16h0M800 16h0M813 16h0M827 16h0M840 16h0M853 16h0M867 16h0M880 16h0M893 16h0M907 16h0M920 16h0M933 16h0M947 16h0M960 16h0M973 16h0M987 16h0M1000 16h0M93 33h0M120 33h0M133 33h0M147 33h0M307 33h0M320 33h0M333 33h0M400 33h0M413 33h0M427 33h0M440 33h0M453 33h0M467 33h0M480 33h0M573 33h0M600 33h0M613 33h0M627 33h0M640 33h0M653 33h0M667 33h0M680 33h0M693 33h0M707 33h0M720 33h0M733 33h0M747 33h0M760 33h0M773 33h0M787 33h0M800 33h0M813 33h0M827 33h0M840 33h0M853 33h0M867 33h0M880 33h0M893 33h0M907 33h0M920 33h0M933 33h0M947 33h0M960 33h0M973 33h0M987 33h0M1000 33h0M80 49h0M93 49h0M107 49h0M120 49h0M147 49h0M160 49h0M373 49h0M400 49h0M413 49h0M427 49h0M440 49h0M453 49h0M467 49h0M507 49h0M573 49h0M613 49h0M627 49h0M640 49h0M653 49h0M667 49h0M680 49h0M693 49h0M707 49h0M720 49h0M733 49h0M747 49h0M760 49h0M773 49h0M787 49h0M800 49h0M813 49h0M827 49h0M840 49h0M853 49h0M867 49h0M880 49h0M893 49h0M907 49h0M920 49h0M933 49h0M947 49h0M960 49h0M973 49h0M987 49h0M1000 49h0M107 65h0M120 65h0M133 65h0M147 65h0M160 65h0M347 65h0M360 65h0M413 65h0M427 65h0M440 65h0M453 65h0M467 65h0M560 65h0M573 65h0M587 65h0M600 65h0M613 65h0M627 65h0M640 65h0M653 65h0M667 65h0M680 65h0M693 65h0M707 65h0M720 65h0M733 65h0M747 65h0M760 65h0M773 65h0M787 65h0M800 65h0M813 65h0M827 65h0M840 65h0M853 65h0M867 65h0M880 65h0M893 65h0M907 65h0M920 65h0M933 65h0M947 65h0M960 65h0M973 65h0M987 65h0M1000 65h0M107 81h0M120 81h0M133 81h0M347 81h0M360 81h0M400 81h0M413 81h0M427 81h0M440 81h0M560 81h0M573 81h0M587 81h0M600 81h0M613 81h0M627 81h0M640 81h0M653 81h0M667 81h0M680 81h0M693 81h0M707 81h0M720 81h0M733 81h0M747 81h0M760 81h0M773 81h0M787 81h0M800 81h0M813 81h0M827 81h0M840 81h0M853 81h0M867 81h0M880 81h0M893 81h0M907 81h0M920 81h0M933 81h0M947 81h0M960 81h0M973 81h0M987 81h0M1000 81h0M67 98h0M80 98h0M93 98h0M120 98h0M133 98h0M147 98h0M160 98h0M173 98h0M347 98h0M360 98h0M373 98h0M387 98h0M400 98h0M560 98h0M573 98h0M587 98h0M600 98h0M613 98h0M627 98h0M640 98h0M653 98h0M667 98h0M680 98h0M693 98h0M707 98h0M720 98h0M733 98h0M747 98h0M760 98h0M773 98h0M787 98h0M800 98h0M813 98h0M827 98h0M840 98h0M853 98h0M867 98h0M880 98h0M893 98h0M907 98h0M920 98h0M933 98h0M947 98h0M960 98h0M973 98h0M987 98h0M1000 98h0M67 114h0M80 114h0M93 114h0M147 114h0M160 114h0M173 114h0M187 114h0M347 114h0M360 114h0M373 114h0M427 114h0M480 114h0M493 114h0M507 114h0M533 114h0M547 114h0M560 114h0M573 114h0M587 114h0M600 114h0M613 114h0M627 114h0M640 114h0M653 114h0M667 114h0M680 114h0M693 114h0M707 114h0M720 114h0M733 114h0M747 114h0M760 114h0M773 114h0M787 114h0M800 114h0M813 114h0M827 114h0M840 114h0M853 114h0M867 114h0M880 114h0M893 114h0M907 114h0M920 114h0M933 114h0M947 114h0M960 114h0M973 114h0M987 114h0M1000 114h0M40 130h0M53 130h0M67 130h0M80 130h0M93 130h0M160 130h0M173 130h0M187 130h0M320 130h0M333 130h0M347 130h0M373 130h0M387 130h0M400 130h0M413 130h0M427 130h0M440 130h0M453 130h0M467 130h0M480 130h0M493 130h0M507 130h0M520 130h0M533 130h0M547 130h0M560 130h0M573 130h0M587 130h0M600 130h0M613 130h0M627 130h0M640 130h0M653 130h0M667 130h0M680 130h0M693 130h0M707 130h0M720 130h0M733 130h0M747 130h0M760 130h0M773 130h0M787 130h0M800 130h0M813 130h0M827 130h0M840 130h0M853 130h0M867 130h0M880 130h0M893 130h0M907 130h0M920 130h0M933 130h0M947 130h0M960 130h0M973 130h0M987 130h0M1000 130h0M53 146h0M67 146h0M80 146h0M93 146h0M133 146h0M147 146h0M160 146h0M173 146h0M187 146h0M200 146h0M213 146h0M280 146h0M307 146h0M320 146h0M333 146h0M347 146h0M360 146h0M373 146h0M387 146h0M400 146h0M413 146h0M427 146h0M440 146h0M453 146h0M467 146h0M480 146h0M493 146h0M507 146h0M520 146h0M533 146h0M547 146h0M560 146h0M573 146h0M587 146h0M600 146h0M613 146h0M627 146h0M640 146h0M653 146h0M667 146h0M680 146h0M693 146h0M707 146h0M720 146h0M733 146h0M747 146h0M760 146h0M773 146h0M787 146h0M800 146h0M813 146h0M827 146h0M840 146h0M853 146h0M867 146h0M880 146h0M893 146h0M907 146h0M920 146h0M933 146h0M947 146h0M960 146h0M973 146h0M987 146h0M1000 146h0M40 163h0M53 163h0M67 163h0M120 163h0M133 163h0M147 163h0M160 163h0M173 163h0M187 163h0M200 163h0M213 163h0M280 163h0M293 163h0M307 163h0M320 163h0M333 163h0M347 163h0M360 163h0M373 163h0M387 163h0M400 163h0M413 163h0M427 163h0M440 163h0M453 163h0M467 163h0M480 163h0M493 163h0M507 163h0M520 163h0M533 163h0M547 163h0M560 163h0M573 163h0M587 163h0M600 163h0M613 163h0M627 163h0M640 163h0M653 163h0M667 163h0M680 163h0M693 163h0M707 163h0M720 163h0M733 163h0M747 163h0M760 163h0M773 163h0M787 163h0M800 163h0M813 163h0M827 163h0M840 163h0M853 163h0M867 163h0M880 163h0M893 163h0M907 163h0M920 163h0M933 163h0M947 163h0M960 163h0M973 163h0M987 163h0M1000 163h0M133 179h0M160 179h0M173 179h0M187 179h0M200 179h0M213 179h0M253 179h0M267 179h0M280 179h0M293 179h0M307 179h0M320 179h0M333 179h0M347 179h0M360 179h0M373 179h0M387 179h0M400 179h0M413 179h0M427 179h0M440 179h0M453 179h0M467 179h0M480 179h0M493 179h0M507 179h0M520 179h0M533 179h0M547 179h0M560 179h0M573 179h0M587 179h0M600 179h0M613 179h0M627 179h0M640 179h0M653 179h0M667 179h0M680 179h0M693 179h0M707 179h0M720 179h0M733 179h0M747 179h0M760 179h0M773 179h0M787 179h0M800 179h0M813 179h0M827 179h0M840 179h0M853 179h0M867 179h0M880 179h0M893 179h0M907 179h0M920 179h0M933 179h0M947 179h0M960 179h0M973 179h0M987 179h0M1000 179h0M120 195h0M133 195h0M227 195h0M240 195h0M253 195h0M267 195h0M280 195h0M293 195h0M307 195h0M320 195h0M333 195h0M347 195h0M360 195h0M373 195h0M387 195h0M400 195h0M413 195h0M427 195h0M440 195h0M453 195h0M467 195h0M480 195h0M493 195h0M507 195h0M520 195h0M533 195h0M547 195h0M560 195h0M573 195h0M587 195h0M600 195h0M613 195h0M627 195h0M640 195h0M653 195h0M667 195h0M680 195h0M693 195h0M707 195h0M720 195h0M733 195h0M747 195h0M760 195h0M773 195h0M787 195h0M800 195h0M813 195h0M827 195h0M840 195h0M853 195h0M867 195h0M880 195h0M893 195h0M907 195h0M920 195h0M933 195h0M947 195h0M960 195h0M973 195h0M987 195h0M1000 195h0M173 211h0M213 211h0M227 211h0M240 211h0M253 211h0M267 211h0M280 211h0M293 211h0M307 211h0M320 211h0M333 211h0M347 211h0M360 211h0M373 211h0M387 211h0M400 211h0M413 211h0M427 211h0M440 211h0M453 211h0M467 211h0M480 211h0M493 211h0M507 211h0M520 211h0M533 211h0M547 211h0M560 211h0M573 211h0M587 211h0M600 211h0M613 211h0M627 211h0M640 211h0M653 211h0M667 211h0M680 211h0M693 211h0M707 211h0M720 211h0M733 211h0M747 211h0M760 211h0M773 211h0M787 211h0M800 211h0M813 211h0M827 211h0M840 211h0M853 211h0M867 211h0M880 211h0M893 211h0M907 211h0M920 211h0M933 211h0M947 211h0M960 211h0M973 211h0M987 211h0M1000 211h0M147 228h0M187 228h0M200 228h0M213 228h0M227 228h0M240 228h0M253 228h0M267 228h0M280 228h0M293 228h0M307 228h0M320 228h0M333 228h0M347 228h0M360 228h0M373 228h0M387 228h0M400 228h0M413 228h0M427 228h0M440 228h0M453 228h0M467 228h0M480 228h0M493 228h0M507 228h0M520 228h0M533 228h0M547 228h0M560 228h0M573 228h0M587 228h0M600 228h0M613 228h0M627 228h0M640 228h0M653 228h0M667 228h0M680 228h0M693 228h0M707 228h0M720 228h0M733 228h0M747 228h0M760 228h0M773 228h0M787 228h0M800 228h0M813 228h0M827 228h0M840 228h0M853 228h0M867 228h0M880 228h0M893 228h0M907 228h0M920 228h0M933 228h0M947 228h0M960 228h0M973 228h0M987 228h0M1000 228h0M133 244h0M147 244h0M160 244h0M173 244h0M187 244h0M200 244h0M213 244h0M227 244h0M240 244h0M253 244h0M267 244h0M280 244h0M293 244h0M307 244h0M320 244h0M333 244h0M347 244h0M360 244h0M373 244h0M387 244h0M400 244h0M413 244h0M427 244h0M440 244h0M453 244h0M467 244h0M480 244h0M493 244h0M507 244h0M520 244h0M533 244h0M547 244h0M560 244h0M573 244h0M587 244h0M600 244h0M613 244h0M627 244h0M640 244h0M653 244h0M667 244h0M680 244h0M693 244h0M707 244h0M720 244h0M733 244h0M747 244h0M760 244h0M773 244h0M787 244h0M800 244h0M813 244h0M827 244h0M840 244h0M853 244h0M867 244h0M880 244h0M893 244h0M907 244h0M920 244h0M933 244h0M947 244h0M960 244h0M973 244h0M987 244h0M1000 244h0M173 260h0M187 260h0M200 260h0M213 260h0M227 260h0M240 260h0M253 260h0M267 260h0M280 260h0M293 260h0M307 260h0M320 260h0M333 260h0M347 260h0M360 260h0M373 260h0M387 260h0M400 260h0M413 260h0M427 260h0M440 260h0M453 260h0M467 260h0M480 260h0M493 260h0M507 260h0M520 260h0M533 260h0M547 260h0M560 260h0M573 260h0M587 260h0M600 260h0M613 260h0M627 260h0M640 260h0M653 260h0M667 260h0M680 260h0M693 260h0M707 260h0M720 260h0M733 260h0M747 260h0M760 260h0M773 260h0M787 260h0M800 260h0M813 260h0M827 260h0M840 260h0M867 260h0M880 260h0M893 260h0M907 260h0M920 260h0M933 260h0M947 260h0M960 260h0M973 260h0M987 260h0M1000 260h0M187 277h0M200 277h0M213 277h0M227 277h0M240 277h0M253 277h0M267 277h0M280 277h0M293 277h0M307 277h0M320 277h0M333 277h0M347 277h0M360 277h0M373 277h0M387 277h0M400 277h0M413 277h0M427 277h0M440 277h0M453 277h0M467 277h0M480 277h0M493 277h0M507 277h0M520 277h0M533 277h0M547 277h0M560 277h0M573 277h0M587 277h0M600 277h0M613 277h0M627 277h0M640 277h0M653 277h0M667 277h0M680 277h0M693 277h0M707 277h0M747 277h0M760 277h0M773 277h0M787 277h0M840 277h0M853 277h0M867 277h0M880 277h0M893 277h0M907 277h0M920 277h0M933 277h0M947 277h0M960 277h0M973 277h0M987 277h0M1000 277h0M187 293h0M200 293h0M213 293h0M227 293h0M240 293h0M253 293h0M267 293h0M280 293h0M293 293h0M307 293h0M320 293h0M333 293h0M347 293h0M360 293h0M373 293h0M387 293h0M400 293h0M413 293h0M440 293h0M453 293h0M467 293h0M480 293h0M493 293h0M507 293h0M520 293h0M533 293h0M547 293h0M560 293h0M573 293h0M587 293h0M600 293h0M613 293h0M627 293h0M640 293h0M653 293h0M667 293h0M680 293h0M693 293h0M760 293h0M773 293h0M827 293h0M840 293h0M853 293h0M867 293h0M880 293h0M893 293h0M907 293h0M920 293h0M933 293h0M947 293h0M960 293h0M973 293h0M987 293h0M1000 293h0M187 309h0M200 309h0M213 309h0M227 309h0M240 309h0M253 309h0M267 309h0M280 309h0M293 309h0M307 309h0M320 309h0M333 309h0M347 309h0M360 309h0M373 309h0M387 309h0M400 309h0M440 309h0M453 309h0M467 309h0M480 309h0M493 309h0M507 309h0M520 309h0M533 309h0M547 309h0M560 309h0M573 309h0M587 309h0M600 309h0M613 309h0M627 309h0M640 309h0M653 309h0M667 309h0M680 309h0M760 309h0M773 309h0M827 309h0M840 309h0M853 309h0M867 309h0M880 309h0M893 309h0M907 309h0M920 309h0M933 309h0M947 309h0M960 309h0M973 309h0M987 309h0M1000 309h0M187 325h0M200 325h0M213 325h0M227 325h0M240 325h0M253 325h0M267 325h0M280 325h0M293 325h0M307 325h0M320 325h0M333 325h0M373 325h0M387 325h0M400 325h0M467 325h0M480 325h0M493 325h0M507 325h0M520 325h0M533 325h0M547 325h0M560 325h0M573 325h0M587 325h0M600 325h0M613 325h0M627 325h0M640 325h0M653 325h0M667 325h0M853 325h0M867 325h0M880 325h0M893 325h0M907 325h0M920 325h0M933 325h0M947 325h0M960 325h0M973 325h0M987 325h0M1000 325h0M53 342h0M67 342h0M80 342h0M93 342h0M107 342h0M120 342h0M133 342h0M147 342h0M160 342h0M173 342h0M187 342h0M200 342h0M213 342h0M227 342h0M240 342h0M253 342h0M293 342h0M307 342h0M387 342h0M400 342h0M413 342h0M427 342h0M493 342h0M507 342h0M520 342h0M533 342h0M547 342h0M560 342h0M573 342h0M587 342h0M600 342h0M613 342h0M627 342h0M640 342h0M653 342h0M880 342h0M893 342h0M907 342h0M920 342h0M933 342h0M947 342h0M960 342h0M973 342h0M987 342h0M1000 342h0M53 358h0M67 358h0M80 358h0M93 358h0M107 358h0M120 358h0M133 358h0M147 358h0M160 358h0M173 358h0M187 358h0M200 358h0M213 358h0M227 358h0M240 358h0M347 358h0M387 358h0M400 358h0M413 358h0M427 358h0M520 358h0M533 358h0M547 358h0M560 358h0M573 358h0M587 358h0M600 358h0M613 358h0M627 358h0M640 358h0M653 358h0M893 358h0M907 358h0M920 358h0M933 358h0M947 358h0M960 358h0M973 358h0M987 358h0M1000 358h0M53 374h0M67 374h0M80 374h0M93 374h0M107 374h0M120 374h0M133 374h0M147 374h0M160 374h0M173 374h0M187 374h0M200 374h0M213 374h0M227 374h0M240 374h0M347 374h0M413 374h0M427 374h0M440 374h0M453 374h0M533 374h0M547 374h0M560 374h0M573 374h0M587 374h0M600 374h0M613 374h0M627 374h0M640 374h0M653 374h0M667 374h0M747 374h0M760 374h0M773 374h0M787 374h0M800 374h0M893 374h0M907 374h0M920 374h0M933 374h0M947 374h0M960 374h0M973 374h0M987 374h0M1000 374h0M67 390h0M80 390h0M93 390h0M107 390h0M120 390h0M133 390h0M147 390h0M160 390h0M173 390h0M187 390h0M200 390h0M347 390h0M360 390h0M440 390h0M453 390h0M467 390h0M480 390h0M533 390h0M547 390h0M560 390h0M573 390h0M587 390h0M600 390h0M640 390h0M653 390h0M693 390h0M707 390h0M720 390h0M733 390h0M747 390h0M760 390h0M773 390h0M787 390h0M800 390h0M813 390h0M827 390h0M840 390h0M853 390h0M867 390h0M880 390h0M893 390h0M907 390h0M920 390h0M933 390h0M947 390h0M960 390h0M973 390h0M987 390h0M1000 390h0M53 407h0M67 407h0M80 407h0M93 407h0M107 407h0M120 407h0M133 407h0M147 407h0M160 407h0M173 407h0M187 407h0M200 407h0M267 407h0M347 407h0M360 407h0M467 407h0M507 407h0M533 407h0M547 407h0M560 407h0M573 407h0M600 407h0M640 407h0M653 407h0M667 407h0M680 407h0M693 407h0M707 407h0M720 407h0M733 407h0M747 407h0M760 407h0M773 407h0M787 407h0M800 407h0M813 407h0M827 407h0M840 407h0M853 407h0M867 407h0M880 407h0M893 407h0M907 407h0M920 407h0M933 407h0M947 407h0M960 407h0M973 407h0M987 407h0M1000 407h0M53 423h0M67 423h0M80 423h0M93 423h0M107 423h0M120 423h0M133 423h0M147 423h0M160 423h0M173 423h0M187 423h0M347 423h0M480 423h0M547 423h0M560 423h0M573 423h0M587 423h0M640 423h0M653 423h0M667 423h0M680 423h0M693 423h0M707 423h0M720 423h0M733 423h0M747 423h0M760 423h0M773 423h0M787 423h0M800 423h0M813 423h0M827 423h0M840 423h0M853 423h0M867 423h0M880 423h0M893 423h0M907 423h0M920 423h0M933 423h0M947 423h0M960 423h0M973 423h0M987 423h0M1000 423h0M53 439h0M67 439h0M80 439h0M93 439h0M107 439h0M120 439h0M133 439h0M147 439h0M160 439h0M173 439h0M187 439h0M467 439h0M560 439h0M587 439h0M600 439h0M653 439h0M667 439h0M680 439h0M693 439h0M707 439h0M720 439h0M733 439h0M747 439h0M760 439h0M773 439h0M787 439h0M800 439h0M813 439h0M827 439h0M840 439h0M853 439h0M867 439h0M880 439h0M893 439h0M907 439h0M920 439h0M933 439h0M947 439h0M960 439h0M973 439h0M987 439h0M1000 439h0M53 455h0M67 455h0M80 455h0M93 455h0M107 455h0M120 455h0M133 455h0M147 455h0M160 455h0M173 455h0M187 455h0M413 455h0M427 455h0M440 455h0M560 455h0M573 455h0M653 455h0M667 455h0M680 455h0M693 455h0M707 455h0M720 455h0M733 455h0M747 455h0M760 455h0M773 455h0M787 455h0M800 455h0M813 455h0M827 455h0M840 455h0M853 455h0M867 455h0M880 455h0M893 455h0M907 455h0M920 455h0M933 455h0M947 455h0M960 455h0M973 455h0M987 455h0M1000 455h0M107 472h0M120 472h0M133 472h0M147 472h0M267 472h0M280 472h0M307 472h0M320 472h0M333 472h0M347 472h0M360 472h0M400 472h0M573 472h0M680 472h0M693 472h0M707 472h0M733 472h0M747 472h0M760 472h0M773 472h0M787 472h0M813 472h0M827 472h0M840 472h0M853 472h0M867 472h0M880 472h0M893 472h0M907 472h0M920 472h0M933 472h0M947 472h0M960 472h0M973 472h0M987 472h0M1000 472h0M213 488h0M227 488h0M240 488h0M253 488h0M267 488h0M280 488h0M293 488h0M307 488h0M320 488h0M333 488h0M347 488h0M360 488h0M373 488h0M800 488h0M813 488h0M827 488h0M840 488h0M853 488h0M867 488h0M880 488h0M893 488h0M907 488h0M920 488h0M933 488h0M947 488h0M960 488h0M973 488h0M987 488h0M1000 488h0M107 504h0M120 504h0M133 504h0M147 504h0M173 504h0M187 504h0M200 504h0M213 504h0M227 504h0M240 504h0M253 504h0M267 504h0M280 504h0M293 504h0M307 504h0M320 504h0M333 504h0M347 504h0M360 504h0M373 504h0M613 504h0M627 504h0M760 504h0M800 504h0M813 504h0M827 504h0M840 504h0M853 504h0M867 504h0M880 504h0M893 504h0M907 504h0M920 504h0M933 504h0M947 504h0M960 504h0M973 504h0M987 504h0M1000 504h0M93 521h0M107 521h0M120 521h0M133 521h0M147 521h0M160 521h0M173 521h0M187 521h0M200 521h0M213 521h0M227 521h0M240 521h0M253 521h0M267 521h0M280 521h0M293 521h0M307 521h0M320 521h0M333 521h0M347 521h0M360 521h0M800 521h0M813 521h0M827 521h0M840 521h0M853 521h0M867 521h0M880 521h0M893 521h0M907 521h0M920 521h0M933 521h0M947 521h0M960 521h0M973 521h0M987 521h0M1000 521h0M80 537h0M93 537h0M107 537h0M120 537h0M133 537h0M147 537h0M160 537h0M173 537h0M187 537h0M200 537h0M213 537h0M227 537h0M240 537h0M253 537h0M267 537h0M280 537h0M293 537h0M307 537h0M320 537h0M333 537h0M347 537h0M360 537h0M373 537h0M800 537h0M813 537h0M827 537h0M840 537h0M853 537h0M867 537h0M880 537h0M893 537h0M907 537h0M920 537h0M933 537h0M947 537h0M960 537h0M973 537h0M987 537h0M1000 537h0M53 553h0M67 553h0M80 553h0M93 553h0M107 553h0M120 553h0M133 553h0M147 553h0M160 553h0M173 553h0M187 553h0M200 553h0M213 553h0M227 553h0M240 553h0M253 553h0M267 553h0M280 553h0M293 553h0M307 553h0M320 553h0M333 553h0M347 553h0M360 553h0M373 553h0M387 553h0M400 553h0M560 553h0M573 553h0M787 553h0M800 553h0M813 553h0M827 553h0M840 553h0M853 553h0M867 553h0M880 553h0M893 553h0M907 553h0M920 553h0M933 553h0M947 553h0M960 553h0M973 553h0M987 553h0M1000 553h0M53 569h0M67 569h0M80 569h0M93 569h0M107 569h0M120 569h0M133 569h0M147 569h0M160 569h0M173 569h0M187 569h0M200 569h0M213 569h0M227 569h0M240 569h0M253 569h0M267 569h0M280 569h0M293 569h0M307 569h0M320 569h0M333 569h0M347 569h0M360 569h0M373 569h0M387 569h0M400 569h0M413 569h0M427 569h0M440 569h0M453 569h0M533 569h0M547 569h0M560 569h0M573 569h0M587 569h0M600 569h0M613 569h0M787 569h0M800 569h0M813 569h0M827 569h0M840 569h0M853 569h0M867 569h0M880 569h0M893 569h0M907 569h0M920 569h0M933 569h0M947 569h0M960 569h0M973 569h0M987 569h0M1000 569h0M40 586h0M53 586h0M67 586h0M80 586h0M93 586h0M107 586h0M120 586h0M133 586h0M147 586h0M160 586h0M173 586h0M187 586h0M200 586h0M213 586h0M227 586h0M240 586h0M253 586h0M267 586h0M280 586h0M293 586h0M307 586h0M320 586h0M333 586h0M347 586h0M360 586h0M373 586h0M387 586h0M400 586h0M413 586h0M427 586h0M440 586h0M453 586h0M467 586h0M480 586h0M547 586h0M560 586h0M573 586h0M587 586h0M600 586h0M613 586h0M627 586h0M640 586h0M653 586h0M707 586h0M720 586h0M733 586h0M773 586h0M787 586h0M800 586h0M813 586h0M827 586h0M840 586h0M853 586h0M867 586h0M880 586h0M893 586h0M907 586h0M920 586h0M933 586h0M947 586h0M960 586h0M973 586h0M987 586h0M1000 586h0M40 602h0M53 602h0M67 602h0M80 602h0M93 602h0M107 602h0M120 602h0M133 602h0M147 602h0M160 602h0M173 602h0M187 602h0M200 602h0M213 602h0M227 602h0M240 602h0M253 602h0M267 602h0M280 602h0M293 602h0M307 602h0M320 602h0M333 602h0M347 602h0M360 602h0M373 602h0M387 602h0M400 602h0M413 602h0M427 602h0M440 602h0M453 602h0M467 602h0M480 602h0M493 602h0M507 602h0M533 602h0M547 602h0M560 602h0M573 602h0M587 602h0M600 602h0M613 602h0M627 602h0M640 602h0M653 602h0M667 602h0M680 602h0M693 602h0M707 602h0M720 602h0M733 602h0M747 602h0M760 602h0M773 602h0M787 602h0M800 602h0M813 602h0M827 602h0M840 602h0M853 602h0M867 602h0M880 602h0M893 602h0M907 602h0M920 602h0M933 602h0M947 602h0M960 602h0M973 602h0M987 602h0M1000 602h0M40 618h0M53 618h0M67 618h0M80 618h0M93 618h0M107 618h0M120 618h0M133 618h0M147 618h0M160 618h0M173 618h0M187 618h0M200 618h0M213 618h0M227 618h0M240 618h0M253 618h0M267 618h0M280 618h0M293 618h0M307 618h0M320 618h0M333 618h0M347 618h0M360 618h0M373 618h0M387 618h0M400 618h0M413 618h0M427 618h0M440 618h0M453 618h0M467 618h0M480 618h0M493 618h0M507 618h0M520 618h0M533 618h0M547 618h0M560 618h0M573 618h0M587 618h0M600 618h0M613 618h0M627 618h0M640 618h0M653 618h0M667 618h0M680 618h0M693 618h0M707 618h0M720 618h0M733 618h0M747 618h0M760 618h0M773 618h0M787 618h0M800 618h0M813 618h0M827 618h0M840 618h0M853 618h0M867 618h0M880 618h0M893 618h0M907 618h0M920 618h0M933 618h0M947 618h0M960 618h0M973 618h0M987 618h0M1000 618h0M27 634h0M40 634h0M53 634h0M67 634h0M80 634h0M93 634h0M107 634h0M120 634h0M133 634h0M147 634h0M160 634h0M173 634h0M187 634h0M200 634h0M213 634h0M227 634h0M240 634h0M253 634h0M267 634h0M280 634h0M293 634h0M307 634h0M320 634h0M333 634h0M347 634h0M360 634h0M373 634h0M387 634h0M400 634h0M413 634h0M427 634h0M440 634h0M453 634h0M467 634h0M480 634h0M493 634h0M507 634h0M520 634h0M533 634h0M547 634h0M560 634h0M573 634h0M587 634h0M600 634h0M613 634h0M627 634h0M640 634h0M653 634h0M667 634h0M680 634h0M693 634h0M707 634h0M720 634h0M733 634h0M760 634h0M773 634h0M787 634h0M800 634h0M813 634h0M827 634h0M840 634h0M853 634h0M867 634h0M880 634h0M893 634h0M907 634h0M920 634h0M933 634h0M947 634h0M960 634h0M973 634h0M987 634h0M1000 634h0M0 651h0M13 651h0M27 651h0M40 651h0M53 651h0M67 651h0M80 651h0M93 651h0M107 651h0M120 651h0M133 651h0M147 651h0M160 651h0M173 651h0M187 651h0M200 651h0M213 651h0M227 651h0M240 651h0M253 651h0M267 651h0M280 651h0M293 651h0M307 651h0M320 651h0M333 651h0M347 651h0M360 651h0M373 651h0M387 651h0M400 651h0M413 651h0M427 651h0M440 651h0M453 651h0M467 651h0M480 651h0M493 651h0M507 651h0M520 651h0M533 651h0M547 651h0M560 651h0M573 651h0M587 651h0M600 651h0M613 651h0M627 651h0M640 651h0M653 651h0M667 651h0M680 651h0M693 651h0M707 651h0M720 651h0M733 651h0M747 651h0M773 651h0M787 651h0M800 651h0M813 651h0M827 651h0M840 651h0M853 651h0M867 651h0M880 651h0M893 651h0M907 651h0M920 651h0M933 651h0M947 651h0M960 651h0M973 651h0M987 651h0M1000 651h0M0 667h0M13 667h0M27 667h0M40 667h0M53 667h0M67 667h0M80 667h0M93 667h0M107 667h0M120 667h0M133 667h0M147 667h0M160 667h0M173 667h0M187 667h0M200 667h0M213 667h0M227 667h0M240 667h0M253 667h0M267 667h0M280 667h0M293 667h0M307 667h0M320 667h0M333 667h0M347 667h0M360 667h0M373 667h0M387 667h0M400 667h0M413 667h0M427 667h0M440 667h0M453 667h0M467 667h0M480 667h0M493 667h0M507 667h0M520 667h0M533 667h0M547 667h0M560 667h0M573 667h0M587 667h0M600 667h0M613 667h0M627 667h0M640 667h0M653 667h0M667 667h0M680 667h0M693 667h0M707 667h0M720 667h0M733 667h0M747 667h0M760 667h0M800 667h0M813 667h0M827 667h0M840 667h0M853 667h0M867 667h0M880 667h0M893 667h0M907 667h0M920 667h0M933 667h0M947 667h0M960 667h0M973 667h0M987 667h0M1000 667h0M0 683h0M13 683h0M27 683h0M40 683h0M53 683h0M67 683h0M80 683h0M93 683h0M107 683h0M120 683h0M133 683h0M147 683h0M160 683h0M173 683h0M187 683h0M200 683h0M213 683h0M227 683h0M240 683h0M253 683h0M267 683h0M280 683h0M293 683h0M307 683h0M320 683h0M333 683h0M347 683h0M360 683h0M373 683h0M387 683h0M400 683h0M413 683h0M427 683h0M440 683h0M453 683h0M467 683h0M480 683h0M493 683h0M507 683h0M520 683h0M533 683h0M547 683h0M560 683h0M573 683h0M587 683h0M600 683h0M613 683h0M627 683h0M640 683h0M653 683h0M667 683h0M680 683h0M693 683h0M707 683h0M720 683h0M733 683h0M747 683h0M760 683h0M813 683h0M827 683h0M840 683h0M853 683h0M867 683h0M880 683h0M893 683h0M907 683h0M920 683h0M933 683h0M947 683h0M960 683h0M973 683h0M987 683h0M1000 683h0" stroke="#2a333c" stroke-width="5.5" stroke-linecap="round" fill="none"/>
+        <g class="pin"><circle class="ring" cx="197" cy="170" r="9"/><circle class="core" cx="197" cy="170" r="7"/><text x="215" y="160">London</text></g>
+        <g class="pin"><circle class="ring" cx="793" cy="531" r="9"/><circle class="core" cx="793" cy="531" r="7"/><text x="775" y="575" text-anchor="end">Beirut</text></g>
+        <g class="pin"><circle class="ring" cx="806" cy="526" r="9"/><circle class="core" cx="806" cy="526" r="7"/><text x="820" y="498" text-anchor="end">Baalbek</text></g>
+      </svg>
+    </div>
+    <div class="offices">
+      <div class="office"><h3>London</h3><address>741 High Road, London N12 0BP</address><a href="https://www.google.com/maps/search/?api=1&amp;query=741+High+Road+London+N12+0BP">Open in Maps</a></div>
+      <div class="office"><h3>Beirut</h3><address>Zalka Highway, City Moussa Center, Block C, 10th Floor</address><a href="https://www.google.com/maps/search/?api=1&amp;query=City+Moussa+Center+Zalka">Open in Maps</a></div>
+      <div class="office"><h3>Baalbek</h3><address>Ras el Ein Street, Diab Building, 1st Floor</address><a href="https://www.google.com/maps/search/?api=1&amp;query=Ras+el+Ein+Street+Baalbek">Open in Maps</a></div>
+    </div>
+    <div class="contact">
+      <a href="tel:+96178878232" class="num">+961 78 878 232</a>
+      <a href="mailto:customerservice@wallsfx.com">customerservice@wallsfx.com</a>
+    </div>
+  </div>
+</section>
+
+<section id="clients" style="padding-top:0">
+  <div class="wrap">
+    <h2 style="margin-bottom:32px">What our clients say</h2>
+    <div class="reviews"><b>Placeholder.</b> Add genuine, verifiable client reviews here, with written consent, before launch. If there are none yet, remove this section.</div>
+  </div>
+</section>
+
+<section id="careers" style="padding-top:0">
+  <div class="wrap"><div class="careers">
+    <div>
+      <h2>Build the broker you'd want to trade with</h2>
+      <p>We're growing our teams in London, Beirut and Baalbek. If you care about markets, technology and doing right by clients, we'd like to hear from you.</p>
+    </div>
+    <a class="btn" href="https://alilamaa1.github.io/wallsfx-website/careers.html">See open roles</a>
+  </div></div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <h2>Trade with Honesty.</h2>
+    <p class="lede">Open a WallsFX account and get forex, stocks, commodities and indices in one place, with people behind it.</p>
+    <div class="btns">
+      <a class="btn go" href="https://alilamaa1.github.io/wallsfx-website/contact.html">Open account</a>
+      <a class="btn" href="https://alilamaa1.github.io/wallsfx-website/contact.html">Talk to our team</a>
+    </div>
+    <p class="risk">Trading leveraged products carries a high risk of loss. Losses can exceed deposits.</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <a class="logo" href="#top"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0B0E11"/><rect x=".5" y=".5" width="31" height="31" rx="7.5" stroke="#1FE08F" stroke-opacity=".35"/><path d="M7 10l3.6 12L14 13l2 0 3.4 9L23 10" stroke="#1FE08F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="23" cy="10" r="1.8" fill="#1FE08F"/></svg>WallsFX</a>
+        <p style="margin-top:12px;max-width:34ch">Your premier financial partner in navigating global markets.</p>
+        <div class="social">
+          <a href="https://www.facebook.com/profile.php?id=61555575014213" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21h3.1z"/></svg></a>
+          <a href="https://www.instagram.com/walls.fx" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.7"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor"/></svg></a>
+          <a href="https://www.tiktok.com/@walls.fx" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 3c.3 2.2 1.6 3.6 3.9 3.8v3c-1.4.1-2.7-.3-3.9-1.1v6.1c0 3.9-3.7 6.4-7.2 5-3.3-1.3-4-5.9-1.2-8.1 1-.8 2.3-1.1 3.6-1v3.1c-.5-.1-1-.1-1.5.1-1.4.5-1.6 2.5-.3 3.2 1.2.7 2.9-.1 3-1.7V3h3.6z"/></svg></a>
+        </div>
+      </div>
+      <div><h4>Markets</h4><ul><li><a href="https://alilamaa1.github.io/wallsfx-website/market-forex.html">Forex</a></li><li><a href="https://alilamaa1.github.io/wallsfx-website/market-stocks.html">Stocks</a></li><li><a href="https://alilamaa1.github.io/wallsfx-website/market-commodities.html">Commodities</a></li><li><a href="https://alilamaa1.github.io/wallsfx-website/market-indices.html">Indices</a></li></ul></div>
+      <div><h4>Company</h4><ul><li><a href="https://alilamaa1.github.io/wallsfx-website/about.html">About</a></li><li><a href="https://alilamaa1.github.io/wallsfx-website/careers.html">Careers</a></li><li><a href="https://alilamaa1.github.io/wallsfx-website/blog.html">Blog</a></li><li><a href="https://alilamaa1.github.io/wallsfx-website/contact.html">Contact</a></li></ul></div>
+      <div><h4>Contact</h4><ul><li><a href="tel:+96178878232" class="num">+961 78 878 232</a></li><li><a href="mailto:customerservice@wallsfx.com">customerservice@wallsfx.com</a></li></ul></div>
+    </div>
+    <div class="risk-full">
+      <p><strong>Risk warning:</strong> Trading foreign exchange, contracts for difference (CFDs) and other leveraged products carries a high level of risk and may not be suitable for all investors. Leverage magnifies both gains and losses, and you can lose more than your initial deposit. Before you trade, consider your objectives, financial situation, level of experience and appetite for risk, and seek independent advice if you are unsure. Past performance is not a reliable indicator of future results.</p>
+      <p>WallsFX is <span class="ph">[PLACEHOLDER: legal entity name]</span>, authorised and regulated by <span class="ph">[PLACEHOLDER: regulator and licence number]</span>.</p>
+    </div>
+    <div class="legal"><span>© 2026 WallsFX</span><a href="https://alilamaa1.github.io/wallsfx-website/privacy.html">Privacy</a><a href="https://alilamaa1.github.io/wallsfx-website/terms.html">Terms</a><a href="https://alilamaa1.github.io/wallsfx-website/risk-disclosure.html">Risk Disclosure</a></div>
+  </div>
+</footer>
+
+<div class="dock"><a class="btn" href="https://alilamaa1.github.io/wallsfx-website/contact.html">Log in</a><a class="btn go" href="https://alilamaa1.github.io/wallsfx-website/contact.html">Open account</a></div>
+
+<script>
+{
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const css = getComputedStyle(document.documentElement);
+const UP = '#1fe08f', DN = '#ff5c63';
+
+// seeded random so the illustration is the same on every load
+function rng(seed){ return () => (seed = (seed * 16807) % 2147483647) / 2147483647; }
+function series(n, start, vol, seed){
+  const r = rng(seed); let p = start; const out = [];
+  for (let i = 0; i < n; i++){
+    const o = p, drift = Math.sin(i / 9) * vol * .35;
+    const c = o + (r() - .47) * vol + drift;
+    const h = Math.max(o, c) + r() * vol * .6, l = Math.min(o, c) - r() * vol * .6;
+    out.push({o, h, l, c}); p = c;
+  }
+  return out;
+}
+
+// candlestick chart on a canvas, drawn at its own size
+function candles(cv, data, opt){
+  const fmt = v => v.toLocaleString('en-US', {minimumFractionDigits: opt.dp, maximumFractionDigits: opt.dp});
+  const ctx = cv.getContext('2d');
+  let shown = still ? data.length : 0, live = data[data.length - 1].c;
+  function draw(){
+    const dpr = Math.min(devicePixelRatio || 1, 2), w = cv.clientWidth, h = cv.clientHeight;
+    if (!w) return;
+    cv.width = w * dpr; cv.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, w, h);
+    const lo = Math.min(...data.map(d => d.l)), hi = Math.max(...data.map(d => d.h));
+    const padT = h * .08, padB = h * (opt.padB || .12), axis = opt.axis ? 64 : 0;
+    const y = v => padT + (hi - v) / (hi - lo) * (h - padT - padB);
+    const step = (w - axis) / data.length, bw = Math.max(2, step * .56);
+    // grid
+    ctx.font = '500 11px ' + css.getPropertyValue('--f'); ctx.textAlign = 'right';
+    for (let i = 0; i <= 4; i++){
+      const v = lo + (hi - lo) * i / 4, yy = Math.round(y(v)) + .5;
+      ctx.strokeStyle = 'rgba(255,255,255,.05)'; ctx.beginPath(); ctx.moveTo(0, yy); ctx.lineTo(w - axis, yy); ctx.stroke();
+      if (opt.axis){ ctx.fillStyle = '#6f7a85'; ctx.fillText(fmt(v), w - 12, yy + 4); }
+    }
+    // candles
+    for (let i = 0; i < Math.floor(shown); i++){
+      const d = i === data.length - 1 ? {...data[i], c: live, h: Math.max(data[i].h, live), l: Math.min(data[i].l, live)} : data[i];
+      const x = i * step + step / 2, up = d.c >= d.o;
+      const fade = opt.fade ? Math.min(1, .25 + i / data.length) : 1;
+      ctx.globalAlpha = fade;
+      ctx.strokeStyle = ctx.fillStyle = up ? UP : DN;
+      ctx.beginPath(); ctx.moveTo(Math.round(x) + .5, y(d.h)); ctx.lineTo(Math.round(x) + .5, y(d.l)); ctx.stroke();
+      const top = y(Math.max(d.o, d.c)), bh = Math.max(1, Math.abs(y(d.o) - y(d.c)));
+      ctx.fillRect(x - bw / 2, top, bw, bh);
+    }
+    ctx.globalAlpha = 1;
+    // last price line + label
+    if (shown >= data.length && opt.axis){
+      const yy = Math.round(y(live)) + .5, up = live >= data[data.length - 1].o;
+      ctx.setLineDash([3, 4]); ctx.strokeStyle = up ? UP : DN; ctx.beginPath(); ctx.moveTo(0, yy); ctx.lineTo(w - axis, yy); ctx.stroke(); ctx.setLineDash([]);
+      ctx.fillStyle = up ? UP : DN; ctx.fillRect(w - axis, yy - 11, axis, 22);
+      ctx.fillStyle = up ? '#04160d' : '#fff'; ctx.font = '600 12px ' + css.getPropertyValue('--f');
+      ctx.fillText(fmt(live), w - 8, yy + 4);
+    }
+  }
+  const ro = new ResizeObserver(draw); ro.observe(cv);
+  // the one orchestrated moment: candles build left to right on load
+  if (!still){
+    const t0 = performance.now(), dur = opt.dur || 1600;
+    const grow = t => { shown = Math.min(data.length, (t - t0) / dur * data.length); draw(); if (shown < data.length) requestAnimationFrame(grow); else tick(); };
+    requestAnimationFrame(grow);
+  }
+  // last candle keeps breathing, slowly
+  function tick(){
+    if (still) return;
+    const base = data[data.length - 1];
+    setInterval(() => {
+      if (document.hidden) return;
+      live = base.c + (Math.random() - .5) * (base.h - base.l) * .8;
+      draw(); opt.onTick && opt.onTick(live);
+    }, 1400);
+  }
+  return {draw};
+}
+
+const gold = series(84, 4080, 9, 7);
+candles(document.getElementById('hero'), gold, {axis: true, dp: 2, fade: true, padB: .1, dur: 1800});
+candles(document.getElementById('mini'), series(40, 4110, 7, 11), {axis: false, dp: 2, dur: 1200,
+  onTick: v => document.getElementById('dpx').textContent = v.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})});
+
+// slow parallax on the hero chart
+if (!still){
+  const ch = document.querySelector('.chart');
+  addEventListener('scroll', () => { const s = scrollY; if (s < innerHeight) ch.style.transform = `translateY(${s * .12}px)`; }, {passive: true});
+}
+
+// market board
+const markets = [
+  {name: 'Forex', sub: 'Currency pairs', head: 'The deepest, most liquid market in the world.', body: 'Trade major, minor and cross pairs and react to central-bank decisions as they land.', sym: 'EUR/USD', px: '1.1724', ch: '+0.18%', seed: 3, href: 'market-forex.html'},
+  {name: 'Stocks', sub: 'Global companies', head: 'Act on earnings, not just headlines.', body: 'Go long when you see upside, or short when you don\'t, on leading global companies.', sym: 'Shares', px: '—', ch: '', seed: 5, href: 'market-stocks.html'},
+  {name: 'Commodities', sub: 'Gold, oil and more', head: 'Gold for shelter, oil for momentum.', body: 'Trade the raw materials that move with inflation, supply shocks and geopolitics.', sym: 'XAU/USD', px: '4,128.50', ch: '+0.42%', seed: 9, href: 'market-commodities.html'},
+  {name: 'Indices', sub: 'US30, NAS100 and others', head: 'A whole economy in a single position.', body: 'Take a view on a benchmark instead of picking individual stocks.', sym: 'NAS100', px: '25,340', ch: '−0.27%', seed: 14, href: 'market-indices.html'},
+];
+function spark(seed, neg){
+  let s = series(30, 100, 2, seed).map(d => d.c); if (neg) s = s.map(v => 200 - v);
+  const lo = Math.min(...s), hi = Math.max(...s);
+  const pts = s.map((v, i) => `${(i / (s.length - 1) * 100).toFixed(1)},${(40 - (v - lo) / (hi - lo) * 36).toFixed(1)}`).join(' ');
+  const up = !neg;
+  return `<svg viewBox="0 0 100 44" preserveAspectRatio="none" aria-hidden="true"><polyline points="${pts}" fill="none" stroke="${up ? UP : DN}" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg>`;
+}
+document.getElementById('board').innerHTML = markets.map(m => {
+  const neg = m.ch.startsWith('−');
+  return `<a class="row" href="https://alilamaa1.github.io/wallsfx-website/${m.href}">
+    <h3>${m.name}<span class="sub">${m.sub}</span></h3>
+    <p><b>${m.head}</b>${m.body}</p>
+    ${spark(m.seed, neg)}
+    <div class="px num">${m.sym === 'Shares' ? '<span class="sub" style="color:var(--faint)">Learn more</span>' : `${m.px}<span class="${neg ? 'dn' : 'up'}">${m.ch}</span>`}</div>
+  </a>`;
+}).join('');
+
+// why
+const pillars = [
+  ['Expertise', 'Our team works the markets every day. Ask about margin, spreads or a sudden move and get a straight answer.'],
+  ['Personalized service', 'You are a client, not a ticket number. Reach us by phone, email or in person in London, Beirut and Baalbek.'],
+  ['Cutting-edge technology', 'Fast order execution, clear charts and risk tools that work as well on your phone as on your desk.'],
+];
+document.getElementById('pillars').innerHTML = pillars.map(([t, p]) => `<div class="pillar"><h3>${t}</h3><p>${p}</p></div>`).join('');
+const values = [
+  ['Integrity & Ethics', 'Clear pricing, honest risk warnings and no pressure to trade. If a product isn\'t right for you, we\'ll tell you.'],
+  ['Excellence in Client Service', 'Questions get answered by people who can fix them, and we follow up until they\'re resolved.'],
+  ['Innovation & Tech', 'We keep improving our tools so placing, managing and reviewing a trade takes fewer taps and less guesswork.'],
+  ['Client-Centric Solutions', 'Your goals and experience shape the account, the support and the education we offer you.'],
+];
+document.getElementById('values').insertAdjacentHTML('beforeend', values.map(([t, p]) => `<div><h4>${t}</h4><p>${p}</p></div>`).join(''));
+
+// watchlist
+const watch = [['EUR/USD', '1.1724', 1], ['GBP/USD', '1.3412', 0], ['US30', '47,215', 1], ['NAS100', '25,340', 0], ['OIL', '62.40', 1]];
+document.getElementById('watch').innerHTML = watch.map(([s, p, u]) => `<div><span>${s}</span><span class="num ${u ? 'up' : 'dn'}">${p}</span></div>`).join('');
+
+// magnetic hero button
+const mag = document.querySelector('.mag');
+if (mag && !still && matchMedia('(hover: hover)').matches){
+  mag.addEventListener('pointermove', e => { const r = mag.getBoundingClientRect(); mag.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .18}px,${(e.clientY - r.top - r.height / 2) * .28}px)`; });
+  mag.addEventListener('pointerleave', () => mag.style.transform = '');
+}
+}
+</script>
+</body>
+</html>

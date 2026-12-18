@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WallsFX design demo</title>
+<meta name="claude:search" content="A design preview of a home page for WallsFX, a forex and multi-asset broker with offices in London, Beirut and Baalbek. Visitors see an animated candlestick chart, a market watchlist, three sign-up steps, office locations and a risk warning. Dark trading-terminal look with green and red price colours, like a broker landing page.">
+<meta name="description" content="Trade forex, stocks, commodities and indices from one WallsFX account, with a team in London, Beirut and Baalbek you can reach.">
+<meta property="og:title" content="WallsFX | Trade with Honesty">
+<meta property="og:description" content="Forex, stocks, commodities and indices from one account, with people behind it.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#0b0e11; --bg2:#121517; --raise:#171b1f; --line:#242a30; --line2:#333b43;
+  --ink:#eef1f3; --mute:#a3acb5; --faint:#808b96;
+  --up:#1fe08f; --up-ink:#04160d; --down:#ff5c63;
+  --r:12px; --max:1240px; --g:clamp(16px,5vw,48px);
+  --f:"Instrument Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16.5px/1.6 var(--f);overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+p{margin:0 0 1em}
+h1,h2,h3{margin:0;font-weight:640;letter-spacing:-.02em;line-height:1.05}
+h2{font-size:clamp(2rem,5vw,3.25rem);font-stretch:82%;letter-spacing:-.025em;max-width:16ch}
+h3{font-size:1.2rem;line-height:1.25;letter-spacing:-.01em}
+.num{font-variant-numeric:tabular-nums}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--g)}
+.lede{color:var(--mute);font-size:1.1rem;max-width:56ch}
+:focus-visible{outline:2px solid var(--up);outline-offset:3px;border-radius:4px}
+.skip{position:absolute;left:12px;top:-60px;z-index:99;background:var(--up);color:var(--up-ink);padding:10px 14px;border-radius:8px;font-weight:600}
+.skip:focus{top:12px}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:10px;font:600 1rem/1 var(--f);text-decoration:none;border:1px solid var(--line2);color:var(--ink);background:transparent;transition:background .2s,border-color .2s,transform .25s cubic-bezier(.2,.7,.1,1)}
+.btn:hover{border-color:var(--mute)}
+.btn.go{background:var(--up);border-color:var(--up);color:var(--up-ink)}
+.btn.go:hover{background:#4bf0aa}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+
+/* notice + nav */
+.note{background:var(--bg2);color:var(--mute);font-size:.84rem;text-align:center;padding:8px var(--g);border-bottom:1px solid var(--line)}
+header{position:sticky;top:0;z-index:20;background:rgba(11,14,17,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:24px;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:680;font-size:1.15rem;letter-spacing:-.02em;text-decoration:none}
+.logo svg{width:30px;height:30px}
+nav.links{display:flex;gap:24px;margin-left:auto}
+nav.links a{color:var(--mute);text-decoration:none;font-size:.95rem}
+nav.links a:hover{color:var(--ink)}
+.bar .btn{min-height:40px;padding:0 16px;font-size:.92rem}
+.login{color:var(--mute);text-decoration:none;font-size:.95rem}
+@media (max-width:900px){nav.links,.login{display:none}.bar .btn{margin-left:auto}}
+
+/* hero */
+.hero{position:relative;padding:clamp(40px,8vw,96px) 0 0;overflow:hidden}
+.hero .wrap{position:relative;z-index:2}
+h1{font-size:clamp(2.9rem,10.5vw,7.6rem);font-weight:660;font-stretch:76%;letter-spacing:-.035em;line-height:.92;max-width:11ch}
+.hero .lede{margin:28px 0 32px}
+.chart{position:relative;margin-top:clamp(32px,6vw,64px);height:clamp(260px,42vw,460px)}
+.chart canvas{width:100%;height:100%;display:block}
+@media (min-width:1000px){
+  .hero{padding-bottom:40px}
+  .chart{position:absolute;right:0;top:24px;bottom:150px;width:60%;height:auto;margin:0;z-index:1;-webkit-mask-image:linear-gradient(90deg,transparent,#000 42%);mask-image:linear-gradient(90deg,transparent,#000 42%)}
+  .hero .wrap{pointer-events:none}.hero .wrap a,.hero .wrap dl{pointer-events:auto}
+  .facts{margin-top:72px;background:var(--bg)}
+}
+.chart .cap{position:absolute;left:var(--g);bottom:14px;margin:0;font-size:.8rem;color:var(--faint)}
+@media (min-width:1000px){.chart .cap{left:auto;right:76px;bottom:6px}.hero .lede{max-width:40ch}}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.facts div{padding:22px var(--g) 22px 0}
+.facts dt{font-size:1.7rem;font-weight:620;font-stretch:80%;letter-spacing:-.02em}
+.facts dd{margin:2px 0 0;color:var(--mute);font-size:.92rem}
+@media (max-width:700px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.facts div:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+
+section{padding:clamp(72px,11vw,140px) 0}
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 48px;align-items:end;margin-bottom:48px}
+.head .lede{margin:0}
+@media (max-width:800px){.head{grid-template-columns:minmax(0,1fr)}}
+
+/* market board */
+.board{border-top:1px solid var(--line2)}
+.row{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,2fr) 160px 110px;gap:24px;align-items:center;padding:26px 0;border-bottom:1px solid var(--line);text-decoration:none;transition:background .2s}
+.row:hover{background:linear-gradient(90deg,transparent,var(--bg2) 20%,var(--bg2) 80%,transparent)}
+.row h3{font-size:clamp(1.5rem,3vw,2.1rem);font-stretch:80%;font-weight:620}
+.row .sub{display:block;color:var(--faint);font-size:.9rem;margin-top:4px}
+.row p{margin:0;color:var(--mute)}
+.row p b{display:block;color:var(--ink);font-weight:560;margin-bottom:2px}
+.row svg{width:100%;height:44px;overflow:visible}
+.row .px{text-align:right;font-size:1rem}
+.row .px span{display:block;font-size:.85rem}
+.up{color:var(--up)}.dn{color:var(--down)}
+.fine{color:var(--faint);font-size:.84rem;margin-top:14px}
+@media (max-width:800px){.row{grid-template-columns:minmax(0,1fr) 96px;gap:10px 16px}.row p{grid-column:1/-1;grid-row:2}.row svg{display:none}}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;counter-reset:s}
+.step{position:relative;padding:0 32px 0 0}
+.step .n{display:flex;align-items:center;gap:14px;margin-bottom:22px;font-size:.95rem;color:var(--mute)}
+.step .n b{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:1px solid var(--up);color:var(--up);font-weight:600}
+.step .n::after{content:"";flex:1;height:1px;background:var(--line2)}
+.step:last-child .n::after{display:none}
+.step h3{font-size:1.6rem;font-stretch:82%;margin-bottom:10px}
+.step p{color:var(--mute);margin:0}
+.ph{color:#f5c96b;background:rgba(245,201,107,.1);padding:1px 6px;border-radius:4px;font-size:.92em}
+@media (max-width:800px){.steps{grid-template-columns:minmax(0,1fr);gap:36px}.step{padding:0 0 0 58px}.step .n{position:absolute;left:0;top:-4px}.step .n::after{display:none}}
+
+/* why */
+.why{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.pillars{display:grid;gap:0}
+.pillar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 48px;padding:32px 0;border-top:1px solid var(--line2)}
+.pillar h3{font-size:clamp(1.8rem,4vw,2.8rem);font-stretch:78%;font-weight:600}
+.pillar p{margin:0;color:var(--mute);font-size:1.08rem;max-width:46ch}
+.values{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px;margin-top:72px;padding-top:32px;border-top:1px solid var(--line2)}
+.values h4{margin:0 0 8px;font-size:1rem;font-weight:620}
+.values p{margin:0;color:var(--mute);font-size:.95rem}
+.values-t{grid-column:1/-1;color:var(--faint);margin:0}
+@media (max-width:900px){.values{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.pillar,.values{grid-template-columns:minmax(0,1fr)}}
+
+/* platform */
+.plat{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;align-items:center}
+.plat ul{list-style:none;padding:0;margin:28px 0 32px}
+.plat li{padding:14px 0;border-top:1px solid var(--line)}
+.plat li b{display:block;font-weight:600}
+.plat li span{color:var(--mute);font-size:.95rem}
+.dash{border:1px solid var(--line2);border-radius:14px;background:var(--bg2);overflow:hidden}
+.dash .top{display:flex;justify-content:space-between;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line);font-size:.92rem}
+.dash .top b{font-weight:600}
+.dash .body{display:grid;grid-template-columns:minmax(0,1fr) 170px}
+.dash .mini{height:240px}
+.dash .mini canvas{width:100%;height:100%;display:block}
+.watch{border-left:1px solid var(--line);font-size:.86rem}
+.watch div{display:flex;justify-content:space-between;padding:9px 12px;border-bottom:1px solid var(--line)}
+.watch div span:first-child{color:var(--mute)}
+.ticket{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px}
+.ticket button{min-height:44px;border-radius:6px;border:0;font:600 .9rem/1.2 var(--f);cursor:pointer}
+.ticket .s{background:rgba(255,92,99,.14);color:var(--down)}
+.ticket .b{background:rgba(31,224,143,.14);color:var(--up)}
+@media (max-width:900px){.plat{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:520px){.dash .body{grid-template-columns:minmax(0,1fr)}.watch{border-left:0;border-top:1px solid var(--line)}}
+
+/* offices */
+.map{position:relative;margin:0 0 40px}
+.map svg{width:100%;height:auto;display:block}
+.pin .ring{fill:none;stroke:var(--up);stroke-width:2;transform-box:fill-box;transform-origin:center}
+.pin .core{fill:var(--up)}
+.pin text{fill:var(--ink);font:600 22px var(--f)}
+@media (prefers-reduced-motion:no-preference){.pin .ring{animation:p 2.8s ease-out infinite}.pin:nth-of-type(3) .ring{animation-delay:.9s}.pin:nth-of-type(4) .ring{animation-delay:1.8s}}
+@keyframes p{0%{transform:scale(1);opacity:.9}100%{transform:scale(3.2);opacity:0}}
+.offices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line2)}
+.office{padding:24px 24px 0 0}
+.office h3{font-size:1.5rem;font-stretch:80%;margin-bottom:8px}
+.office address{font-style:normal;color:var(--mute)}
+.office a{display:inline-block;margin-top:10px;color:var(--up);text-decoration:none;font-weight:560;min-height:44px;padding-top:10px}
+.office a:hover{text-decoration:underline}
+.contact{display:flex;flex-wrap:wrap;gap:12px 32px;margin-top:40px;font-size:1.1rem}
+.contact a{text-decoration:none;border-bottom:1px solid var(--line2)}
+@media (max-width:800px){.offices{grid-template-columns:minmax(0,1fr)}.office{padding:20px 0;border-bottom:1px solid var(--line)}}
+
+/* reviews */
+.reviews{border:1px dashed #6b5a2e;border-radius:var(--r);padding:28px;color:var(--mute)}
+.reviews b{color:#f5c96b}
+
+/* careers + cta */
+.careers{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px 48px;align-items:end;padding-top:40px;border-top:1px solid var(--line2)}
+.careers p{color:var(--mute);margin:16px 0 0;max-width:56ch}
+@media (max-width:800px){.careers{grid-template-columns:minmax(0,1fr)}}
+.final{position:relative;overflow:hidden;border-top:1px solid var(--line)}
+.final h2{font-size:clamp(3rem,11vw,8rem);font-stretch:76%;line-height:.9;letter-spacing:-.04em;max-width:none}
+.final .lede{margin:28px 0 32px}
+.final .risk{color:var(--faint);font-size:.88rem;margin:24px 0 0}
+
+/* footer */
+footer{border-top:1px solid var(--line);padding:56px 0 calc(40px + env(safe-area-inset-bottom));font-size:.94rem;color:var(--mute)}
+.fgrid{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:32px}
+footer h4{color:var(--ink);margin:0 0 12px;font-size:.95rem;font-weight:600}
+footer ul{list-style:none;padding:0;margin:0}
+footer li a{display:inline-block;padding:6px 0;text-decoration:none}
+footer li a:hover{color:var(--ink)}
+.social{display:flex;gap:8px;margin-top:16px}
+.social a{display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--line2);border-radius:10px}
+.social svg{width:18px;height:18px}
+.risk-full{margin-top:40px;padding-top:24px;border-top:1px solid var(--line);font-size:.86rem;line-height:1.65;max-width:110ch}
+.risk-full strong{color:var(--ink)}
+.legal{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:20px;font-size:.86rem}
+@media (max-width:800px){.fgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.fgrid>div:first-child{grid-column:1/-1}}
+
+/* sticky phone bar */
+.dock{display:none}
+@media (max-width:700px){
+  .dock{display:flex;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(11,14,17,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line)}
+  .dock .btn{flex:1}
+  footer{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<p class="note">Design preview for WallsFX. Charts and prices on this page are illustrative, not live market data.</p>
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#top" aria-label="WallsFX home">
+      <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0B0E11"/><rect x=".5" y=".5" width="31" height="31" rx="7.5" stroke="#1FE08F" stroke-opacity=".35"/><path d="M7 10l3.6 12L14 13l2 0 3.4 9L23 10" stroke="#1FE08F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="23" cy="10" r="1.8" fill="#1FE08F"/></svg>
+      WallsFX
+    </a>
+    <nav class="links" aria-label="Main">
+      <a href="#markets">Markets</a>
+      <a href="#how">How it works</a>
+      <a href="#why">Why WallsFX</a>
+      <a href="#offices">Offices</a>
+      <a href="SITE/careers.html">Careers</a>
+    </nav>
+    <a class="login" href="SITE/contact.html">Log in</a>
+    <a class="btn go" href="SITE/contact.html">Open account</a>
+  </div>
+</header>
+
+<main id="main">
+<div class="hero" id="top">
+  <div class="wrap">
+    <h1>Trade the world's markets from one account.</h1>
+    <p class="lede">Currencies, shares, gold, oil and the major indices on one platform, with a team in London and Lebanon you can actually reach.</p>
+    <div class="btns">
+      <a class="btn go mag" href="SITE/contact.html">Open account</a>
+      <a class="btn" href="#markets">Explore markets</a>
+    </div>
+  </div>
+  <div class="chart" aria-hidden="true">
+    <canvas id="hero"></canvas>
+    <p class="cap">XAU/USD, illustrative</p>
+  </div>
+  <div class="wrap">
+    <dl class="facts">
+      <div><dt class="num">4</dt><dd>Asset classes, one account</dd></div>
+      <div><dt class="num">3</dt><dd>Offices you can walk into</dd></div>
+      <div><dt>UK and Lebanon</dt><dd>Where our teams work</dd></div>
+      <div><dt><span class="ph">Regulator</span></dt><dd><span class="ph">[PLACEHOLDER: licence number]</span></dd></div>
+    </dl>
+  </div>
+</div>
+
+<section id="markets">
+  <div class="wrap">
+    <div class="head">
+      <h2>Four markets. One login.</h2>
+      <p class="lede">Move between currencies, companies, commodities and indices as the opportunity shifts, without opening a second account.</p>
+    </div>
+    <div class="board" id="board"></div>
+    <p class="fine">Prices and sparklines are illustrative.</p>
+  </div>
+</section>
+
+<section id="how" style="padding-top:0">
+  <div class="wrap">
+    <div class="head">
+      <h2>From sign-up to first trade in three steps</h2>
+      <p class="lede">Step one takes a few minutes. You can talk to us at any point.</p>
+    </div>
+    <ol class="steps" style="list-style:none;padding:0;margin:0 0 48px">
+      <li class="step"><div class="n"><b>1</b></div><h3>Register</h3><p>Complete a short application and verify your identity with a photo ID and proof of address. We check every account to keep your money safe.</p></li>
+      <li class="step"><div class="n"><b>2</b></div><h3>Fund</h3><p>Deposit using <span class="ph">[PLACEHOLDER: accepted payment methods]</span>. Your balance shows in your dashboard, ready to trade.</p></li>
+      <li class="step"><div class="n"><b>3</b></div><h3>Trade</h3><p>Pick a market, set your size, stop-loss and take-profit, and place your order. Our team is a call away if you want a second pair of eyes.</p></li>
+    </ol>
+    <a class="btn go" href="SITE/contact.html">Register now</a>
+  </div>
+</section>
+
+<section class="why" id="why">
+  <div class="wrap">
+    <div class="head">
+      <h2>A broker built on people, not just a platform</h2>
+      <p class="lede">Plenty of brokers give you a login. We give you a team that knows the markets and knows your name.</p>
+    </div>
+    <div class="pillars" id="pillars"></div>
+    <div class="values" id="values"><p class="values-t">What we hold ourselves to</p></div>
+  </div>
+</section>
+
+<section id="platform">
+  <div class="wrap plat">
+    <div>
+      <h2>Everything you need on one screen</h2>
+      <ul>
+        <li><b>Live charts and watchlists</b><span>Candlesticks, timeframes and the markets you follow, side by side.</span></li>
+        <li><b>Built-in risk controls</b><span>Set stop-loss and take-profit levels on every order before you place it.</span></li>
+        <li><b>Desktop, web and mobile</b><span>Platform: <span class="ph">[PLACEHOLDER: platform name]</span></span></li>
+      </ul>
+      <a class="btn go" href="SITE/contact.html">Open account</a>
+    </div>
+    <figure class="dash" style="margin:0" aria-label="Illustration of the WallsFX trading dashboard with simulated prices">
+      <div class="top"><b>XAU/USD Gold</b><span class="num" id="dpx">4,128.50</span></div>
+      <div class="body">
+        <div class="mini"><canvas id="mini"></canvas></div>
+        <div class="watch" id="watch"></div>
+      </div>
+      <div class="ticket"><button class="s" type="button">Sell <span class="num">4,128.35</span></button><button class="b" type="button">Buy <span class="num">4,128.65</span></button></div>
+    </figure>
+  </div>
+</section>
+
+<section id="offices" style="padding-top:0">
+  <div class="wrap">
+    <div class="head">
+      <h2>Offices in London and Lebanon</h2>
+      <p class="lede">Real addresses and real people. Visit, call or email us.</p>
+    </div>
+    <div class="map">
+      <svg viewBox="120 90 780 520" role="img" aria-label="Map marking WallsFX offices in London, Beirut and Baalbek">
+        <path d="MAPPATH" stroke="#2a333c" stroke-width="5.5" stroke-linecap="round" fill="none"/>
+        <g class="pin"><circle class="ring" cx="197" cy="170" r="9"/><circle class="core" cx="197" cy="170" r="7"/><text x="215" y="160">London</text></g>
+        <g class="pin"><circle class="ring" cx="793" cy="531" r="9"/><circle class="core" cx="793" cy="531" r="7"/><text x="775" y="575" text-anchor="end">Beirut</text></g>
+        <g class="pin"><circle class="ring" cx="806" cy="526" r="9"/><circle class="core" cx="806" cy="526" r="7"/><text x="820" y="498" text-anchor="end">Baalbek</text></g>
+      </svg>
+    </div>
+    <div class="offices">
+      <div class="office"><h3>London</h3><address>741 High Road, London N12 0BP</address><a href="https://www.google.com/maps/search/?api=1&amp;query=741+High+Road+London+N12+0BP">Open in Maps</a></div>
+      <div class="office"><h3>Beirut</h3><address>Zalka Highway, City Moussa Center, Block C, 10th Floor</address><a href="https://www.google.com/maps/search/?api=1&amp;query=City+Moussa+Center+Zalka">Open in Maps</a></div>
+      <div class="office"><h3>Baalbek</h3><address>Ras el Ein Street, Diab Building, 1st Floor</address><a href="https://www.google.com/maps/search/?api=1&amp;query=Ras+el+Ein+Street+Baalbek">Open in Maps</a></div>
+    </div>
+    <div class="contact">
+      <a href="tel:+96178878232" class="num">+961 78 878 232</a>
+      <a href="mailto:customerservice@wallsfx.com">customerservice@wallsfx.com</a>
+    </div>
+  </div>
+</section>
+
+<section id="clients" style="padding-top:0">
+  <div class="wrap">
+    <h2 style="margin-bottom:32px">What our clients say</h2>
+    <div class="reviews"><b>Placeholder.</b> Add genuine, verifiable client reviews here, with written consent, before launch. If there are none yet, remove this section.</div>
+  </div>
+</section>
+
+<section id="careers" style="padding-top:0">
+  <div class="wrap"><div class="careers">
+    <div>
+      <h2>Build the broker you'd want to trade with</h2>
+      <p>We're growing our teams in London, Beirut and Baalbek. If you care about markets, technology and doing right by clients, we'd like to hear from you.</p>
+    </div>
+    <a class="btn" href="SITE/careers.html">See open roles</a>
+  </div></div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <h2>Trade with Honesty.</h2>
+    <p class="lede">Open a WallsFX account and get forex, stocks, commodities and indices in one place, with people behind it.</p>
+    <div class="btns">
+      <a class="btn go" href="SITE/contact.html">Open account</a>
+      <a class="btn" href="SITE/contact.html">Talk to our team</a>
+    </div>
+    <p class="risk">Trading leveraged products carries a high risk of loss. Losses can exceed deposits.</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <a class="logo" href="#top"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0B0E11"/><rect x=".5" y=".5" width="31" height="31" rx="7.5" stroke="#1FE08F" stroke-opacity=".35"/><path d="M7 10l3.6 12L14 13l2 0 3.4 9L23 10" stroke="#1FE08F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="23" cy="10" r="1.8" fill="#1FE08F"/></svg>WallsFX</a>
+        <p style="margin-top:12px;max-width:34ch">Your premier financial partner in navigating global markets.</p>
+        <div class="social">
+          <a href="https://www.facebook.com/profile.php?id=61555575014213" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21h3.1z"/></svg></a>
+          <a href="https://www.instagram.com/walls.fx" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.7"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor"/></svg></a>
+          <a href="https://www.tiktok.com/@walls.fx" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 3c.3 2.2 1.6 3.6 3.9 3.8v3c-1.4.1-2.7-.3-3.9-1.1v6.1c0 3.9-3.7 6.4-7.2 5-3.3-1.3-4-5.9-1.2-8.1 1-.8 2.3-1.1 3.6-1v3.1c-.5-.1-1-.1-1.5.1-1.4.5-1.6 2.5-.3 3.2 1.2.7 2.9-.1 3-1.7V3h3.6z"/></svg></a>
+        </div>
+      </div>
+      <div><h4>Markets</h4><ul><li><a href="SITE/market-forex.html">Forex</a></li><li><a href="SITE/market-stocks.html">Stocks</a></li><li><a href="SITE/market-commodities.html">Commodities</a></li><li><a href="SITE/market-indices.html">Indices</a></li></ul></div>
+      <div><h4>Company</h4><ul><li><a href="SITE/about.html">About</a></li><li><a href="SITE/careers.html">Careers</a></li><li><a href="SITE/blog.html">Blog</a></li><li><a href="SITE/contact.html">Contact</a></li></ul></div>
+      <div><h4>Contact</h4><ul><li><a href="tel:+96178878232" class="num">+961 78 878 232</a></li><li><a href="mailto:customerservice@wallsfx.com">customerservice@wallsfx.com</a></li></ul></div>
+    </div>
+    <div class="risk-full">
+      <p><strong>Risk warning:</strong> Trading foreign exchange, contracts for difference (CFDs) and other leveraged products carries a high level of risk and may not be suitable for all investors. Leverage magnifies both gains and losses, and you can lose more than your initial deposit. Before you trade, consider your objectives, financial situation, level of experience and appetite for risk, and seek independent advice if you are unsure. Past performance is not a reliable indicator of future results.</p>
+      <p>WallsFX is <span class="ph">[PLACEHOLDER: legal entity name]</span>, authorised and regulated by <span class="ph">[PLACEHOLDER: regulator and licence number]</span>.</p>
+    </div>
+    <div class="legal"><span>© 2026 WallsFX</span><a href="SITE/privacy.html">Privacy</a><a href="SITE/terms.html">Terms</a><a href="SITE/risk-disclosure.html">Risk Disclosure</a></div>
+  </div>
+</footer>
+
+<div class="dock"><a class="btn" href="SITE/contact.html">Log in</a><a class="btn go" href="SITE/contact.html">Open account</a></div>
+
+<script>
+{
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const css = getComputedStyle(document.documentElement);
+const UP = '#1fe08f', DN = '#ff5c63';
+
+// seeded random so the illustration is the same on every load
+function rng(seed){ return () => (seed = (seed * 16807) % 2147483647) / 2147483647; }
+function series(n, start, vol, seed){
+  const r = rng(seed); let p = start; const out = [];
+  for (let i = 0; i < n; i++){
+    const o = p, drift = Math.sin(i / 9) * vol * .35;
+    const c = o + (r() - .47) * vol + drift;
+    const h = Math.max(o, c) + r() * vol * .6, l = Math.min(o, c) - r() * vol * .6;
+    out.push({o, h, l, c}); p = c;
+  }
+  return out;
+}
+
+// candlestick chart on a canvas, drawn at its own size
+function candles(cv, data, opt){
+  const fmt = v => v.toLocaleString('en-US', {minimumFractionDigits: opt.dp, maximumFractionDigits: opt.dp});
+  const ctx = cv.getContext('2d');
+  let shown = still ? data.length : 0, live = data[data.length - 1].c;
+  function draw(){
+    const dpr = Math.min(devicePixelRatio || 1, 2), w = cv.clientWidth, h = cv.clientHeight;
+    if (!w) return;
+    cv.width = w * dpr; cv.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, w, h);
+    const lo = Math.min(...data.map(d => d.l)), hi = Math.max(...data.map(d => d.h));
+    const padT = h * .08, padB = h * (opt.padB || .12), axis = opt.axis ? 64 : 0;
+    const y = v => padT + (hi - v) / (hi - lo) * (h - padT - padB);
+    const step = (w - axis) / data.length, bw = Math.max(2, step * .56);
+    // grid
+    ctx.font = '500 11px ' + css.getPropertyValue('--f'); ctx.textAlign = 'right';
+    for (let i = 0; i <= 4; i++){
+      const v = lo + (hi - lo) * i / 4, yy = Math.round(y(v)) + .5;
+      ctx.strokeStyle = 'rgba(255,255,255,.05)'; ctx.beginPath(); ctx.moveTo(0, yy); ctx.lineTo(w - axis, yy); ctx.stroke();
+      if (opt.axis){ ctx.fillStyle = '#6f7a85'; ctx.fillText(fmt(v), w - 12, yy + 4); }
+    }
+    // candles
+    for (let i = 0; i < Math.floor(shown); i++){
+      const d = i === data.length - 1 ? {...data[i], c: live, h: Math.max(data[i].h, live), l: Math.min(data[i].l, live)} : data[i];
+      const x = i * step + step / 2, up = d.c >= d.o;
+      const fade = opt.fade ? Math.min(1, .25 + i / data.length) : 1;
+      ctx.globalAlpha = fade;
+      ctx.strokeStyle = ctx.fillStyle = up ? UP : DN;
+      ctx.beginPath(); ctx.moveTo(Math.round(x) + .5, y(d.h)); ctx.lineTo(Math.round(x) + .5, y(d.l)); ctx.stroke();
+      const top = y(Math.max(d.o, d.c)), bh = Math.max(1, Math.abs(y(d.o) - y(d.c)));
+      ctx.fillRect(x - bw / 2, top, bw, bh);
+    }
+    ctx.globalAlpha = 1;
+    // last price line + label
+    if (shown >= data.length && opt.axis){
+      const yy = Math.round(y(live)) + .5, up = live >= data[data.length - 1].o;
+      ctx.setLineDash([3, 4]); ctx.strokeStyle = up ? UP : DN; ctx.beginPath(); ctx.moveTo(0, yy); ctx.lineTo(w - axis, yy); ctx.stroke(); ctx.setLineDash([]);
+      ctx.fillStyle = up ? UP : DN; ctx.fillRect(w - axis, yy - 11, axis, 22);
+      ctx.fillStyle = up ? '#04160d' : '#fff'; ctx.font = '600 12px ' + css.getPropertyValue('--f');
+      ctx.fillText(fmt(live), w - 8, yy + 4);
+    }
+  }
+  const ro = new ResizeObserver(draw); ro.observe(cv);
+  // the one orchestrated moment: candles build left to right on load
+  if (!still){
+    const t0 = performance.now(), dur = opt.dur || 1600;
+    const grow = t => { shown = Math.min(data.length, (t - t0) / dur * data.length); draw(); if (shown < data.length) requestAnimationFrame(grow); else tick(); };
+    requestAnimationFrame(grow);
+  }
+  // last candle keeps breathing, slowly
+  function tick(){
+    if (still) return;
+    const base = data[data.length - 1];
+    setInterval(() => {
+      if (document.hidden) return;
+      live = base.c + (Math.random() - .5) * (base.h - base.l) * .8;
+      draw(); opt.onTick && opt.onTick(live);
+    }, 1400);
+  }
+  return {draw};
+}
+
+const gold = series(84, 4080, 9, 7);
+candles(document.getElementById('hero'), gold, {axis: true, dp: 2, fade: true, padB: .1, dur: 1800});
+candles(document.getElementById('mini'), series(40, 4110, 7, 11), {axis: false, dp: 2, dur: 1200,
+  onTick: v => document.getElementById('dpx').textContent = v.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})});
+
+// slow parallax on the hero chart
+if (!still){
+  const ch = document.querySelector('.chart');
+  addEventListener('scroll', () => { const s = scrollY; if (s < innerHeight) ch.style.transform = `translateY(${s * .12}px)`; }, {passive: true});
+}
+
+// market board
+const markets = [
+  {name: 'Forex', sub: 'Currency pairs', head: 'The deepest, most liquid market in the world.', body: 'Trade major, minor and cross pairs and react to central-bank decisions as they land.', sym: 'EUR/USD', px: '1.1724', ch: '+0.18%', seed: 3, href: 'market-forex.html'},
+  {name: 'Stocks', sub: 'Global companies', head: 'Act on earnings, not just headlines.', body: 'Go long when you see upside, or short when you don\'t, on leading global companies.', sym: 'Shares', px: '—', ch: '', seed: 5, href: 'market-stocks.html'},
+  {name: 'Commodities', sub: 'Gold, oil and more', head: 'Gold for shelter, oil for momentum.', body: 'Trade the raw materials that move with inflation, supply shocks and geopolitics.', sym: 'XAU/USD', px: '4,128.50', ch: '+0.42%', seed: 9, href: 'market-commodities.html'},
+  {name: 'Indices', sub: 'US30, NAS100 and others', head: 'A whole economy in a single position.', body: 'Take a view on a benchmark instead of picking individual stocks.', sym: 'NAS100', px: '25,340', ch: '−0.27%', seed: 14, href: 'market-indices.html'},
+];
+function spark(seed, neg){
+  let s = series(30, 100, 2, seed).map(d => d.c); if (neg) s = s.map(v => 200 - v);
+  const lo = Math.min(...s), hi = Math.max(...s);
+  const pts = s.map((v, i) => `${(i / (s.length - 1) * 100).toFixed(1)},${(40 - (v - lo) / (hi - lo) * 36).toFixed(1)}`).join(' ');
+  const up = !neg;
+  return `<svg viewBox="0 0 100 44" preserveAspectRatio="none" aria-hidden="true"><polyline points="${pts}" fill="none" stroke="${up ? UP : DN}" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg>`;
+}
+document.getElementById('board').innerHTML = markets.map(m => {
+  const neg = m.ch.startsWith('−');
+  return `<a class="row" href="SITE/${m.href}">
+    <h3>${m.name}<span class="sub">${m.sub}</span></h3>
+    <p><b>${m.head}</b>${m.body}</p>
+    ${spark(m.seed, neg)}
+    <div class="px num">${m.sym === 'Shares' ? '<span class="sub" style="color:var(--faint)">Learn more</span>' : `${m.px}<span class="${neg ? 'dn' : 'up'}">${m.ch}</span>`}</div>
+  </a>`;
+}).join('');
+
+// why
+const pillars = [
+  ['Expertise', 'Our team works the markets every day. Ask about margin, spreads or a sudden move and get a straight answer.'],
+  ['Personalized service', 'You are a client, not a ticket number. Reach us by phone, email or in person in London, Beirut and Baalbek.'],
+  ['Cutting-edge technology', 'Fast order execution, clear charts and risk tools that work as well on your phone as on your desk.'],
+];
+document.getElementById('pillars').innerHTML = pillars.map(([t, p]) => `<div class="pillar"><h3>${t}</h3><p>${p}</p></div>`).join('');
+const values = [
+  ['Integrity & Ethics', 'Clear pricing, honest risk warnings and no pressure to trade. If a product isn\'t right for you, we\'ll tell you.'],
+  ['Excellence in Client Service', 'Questions get answered by people who can fix them, and we follow up until they\'re resolved.'],
+  ['Innovation & Tech', 'We keep improving our tools so placing, managing and reviewing a trade takes fewer taps and less guesswork.'],
+  ['Client-Centric Solutions', 'Your goals and experience shape the account, the support and the education we offer you.'],
+];
+document.getElementById('values').insertAdjacentHTML('beforeend', values.map(([t, p]) => `<div><h4>${t}</h4><p>${p}</p></div>`).join(''));
+
+// watchlist
+const watch = [['EUR/USD', '1.1724', 1], ['GBP/USD', '1.3412', 0], ['US30', '47,215', 1], ['NAS100', '25,340', 0], ['OIL', '62.40', 1]];
+document.getElementById('watch').innerHTML = watch.map(([s, p, u]) => `<div><span>${s}</span><span class="num ${u ? 'up' : 'dn'}">${p}</span></div>`).join('');
+
+// magnetic hero button
+const mag = document.querySelector('.mag');
+if (mag && !still && matchMedia('(hover: hover)').matches){
+  mag.addEventListener('pointermove', e => { const r = mag.getBoundingClientRect(); mag.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .18}px,${(e.clientY - r.top - r.height / 2) * .28}px)`; });
+  mag.addEventListener('pointerleave', () => mag.style.transform = '');
+}
+}
+</script>
+</body>
+</html>
