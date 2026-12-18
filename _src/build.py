@@ -175,6 +175,7 @@ def footer():
     <div class="footer__top">
       <div class="footer__about">
         <a class="brand" href="index.html" aria-label="WallsFX home"><img src="assets/img/logo-mark.svg" alt="" width="30" height="30"><span>Walls<b>FX</b></span></a>
+        <p class="footer__slogan">Trade with Honesty</p>
         <p>Your premier financial partner in navigating global markets. Forex, stocks, commodities and indices from one account.</p>
         <div class="socials">
 {socials}

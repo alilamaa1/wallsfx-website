@@ -113,7 +113,7 @@ DETAILS = [
 
     # ---------------- Values ----------------
     dict(out="value-integrity.html", blurb="Clear pricing, honest risk warnings and no pressure to trade. If a product isn't right for you, we'll tell you.", group="values", icon="scale", tag="Value",
-         title="Integrity & Ethics", h1="Honest about costs, honest about risk",
+         title="Integrity & Ethics", h1="Trade with Honesty: open about costs and risk",
          desc="How integrity and ethics shape the way WallsFX prices, explains and supports trading for its clients.",
          lead="Trust is the most valuable thing a broker has. We protect it by being open about how trading works, what it costs and what can go wrong.",
          overview=["We never pressure anyone to trade, and we keep client interests ahead of short-term revenue. If a product isn't suitable for you, we'll tell you.",
