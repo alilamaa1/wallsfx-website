@@ -10,6 +10,7 @@
   var css = getComputedStyle(document.documentElement);
   var C = {
     accent: (css.getPropertyValue("--accent") || "#1fe08f").trim(),
+    up: (css.getPropertyValue("--up") || css.getPropertyValue("--accent") || "#1fe08f").trim(),
     down: (css.getPropertyValue("--down") || "#ff5c63").trim(),
     line: "rgba(255,255,255,0.07)",
     muted: "#7d8894"
@@ -336,7 +337,7 @@
       data.forEach(function (c, i) {
         var x = areaX + i * cw + cw / 2 + ox;
         var y = function (v) { return bot - ((v - lo) / rng) * (bot - top) + oy; };
-        var up = c.c >= c.o, col = up ? C.accent : C.down;
+        var up = c.c >= c.o, col = up ? C.up : C.down;
         var fade = Math.min(1, (i + 1) / (n * 0.35));
         ctx.globalAlpha = (mobile ? 0.35 : 0.85) * fade;
         ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = 1;
@@ -431,7 +432,7 @@
       });
       ctx.strokeStyle = "rgba(143,245,198,0.55)"; ctx.lineWidth = 1.4; ctx.stroke();
       mockData.forEach(function (c, i) {
-        var x = i * cw + cw / 2, up = c.c >= c.o, col = up ? C.accent : C.down;
+        var x = i * cw + cw / 2, up = c.c >= c.o, col = up ? C.up : C.down;
         ctx.strokeStyle = col; ctx.fillStyle = col;
         ctx.beginPath(); ctx.moveTo(x, y(c.h)); ctx.lineTo(x, y(c.l)); ctx.stroke();
         var y1 = y(Math.max(c.o, c.c)), y2 = y(Math.min(c.o, c.c));
@@ -443,7 +444,7 @@
       var sl = mock.querySelector("[data-sltp]");
       if (sl && sl.checked) {
         var lastPx = mockData[mockData.length - 1].c, span = (hi - lo) * 0.28;
-        [[lastPx + span, C.accent, "TP"], [lastPx - span * 0.6, C.down, "SL"]].forEach(function (l) {
+        [[lastPx + span, C.up, "TP"], [lastPx - span * 0.6, C.down, "SL"]].forEach(function (l) {
           var yy = Math.max(9, Math.min(h - 9, y(l[0])));
           ctx.strokeStyle = l[1]; ctx.globalAlpha = 0.8; ctx.setLineDash([6, 4]);
           ctx.beginPath(); ctx.moveTo(0, yy); ctx.lineTo(w, yy); ctx.stroke(); ctx.setLineDash([]);

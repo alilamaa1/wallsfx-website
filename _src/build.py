@@ -312,17 +312,21 @@ def main():
 # ---------------------------------------------------------------------------
 # Preview variants: full copies of the site in a subfolder with a different accent.
 # They are noindex'd so search engines only see the main site.
-VARIANTS = {
-    "gold": {
+GOLD = {
         "#1fe08f": "#d9b45a", "#12b872": "#b8913c", "#3cf0a3": "#ecc979", "#8ff5c6": "#f3dfa8",
         "#03140b": "#1a1204", "#17402e": "#3d3015",
         "rgba(31, 224, 143,": "rgba(217, 180, 90,", "rgba(31,224,143,": "rgba(217,180,90,",
         "%231fe08f": "%23d9b45a",
-    },
+}
+VARIANTS = {
+    # name: (colour swaps, replacements applied after the swaps)
+    "gold": (GOLD, {}),
+    "gold-green": (GOLD, {"--up: #d9b45a;": "--up: #1fe08f;"}),  # gold brand, green bullish candles
 }
 
 
-def build_variant(name, colors):
+def build_variant(name, spec):
+    colors, post = spec
     import shutil
     out = ROOT / name
     if out.exists():
@@ -332,6 +336,8 @@ def build_variant(name, colors):
     def recolor(text):
         for a, b in colors.items():
             text = text.replace(a, b).replace(a.upper(), b)
+        for a, b in post.items():
+            text = text.replace(a, b)
         return text
 
     for f in ["assets/css/style.css", "assets/js/main.js"]:
@@ -346,5 +352,5 @@ def build_variant(name, colors):
 
 if __name__ == "__main__":
     main()
-    for _name, _colors in VARIANTS.items():
-        build_variant(_name, _colors)
+    for _name, _spec in VARIANTS.items():
+        build_variant(_name, _spec)
