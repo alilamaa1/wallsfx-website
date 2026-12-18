@@ -318,15 +318,36 @@ GOLD = {
         "rgba(31, 224, 143,": "rgba(217, 180, 90,", "rgba(31,224,143,": "rgba(217,180,90,",
         "%231fe08f": "%23d9b45a",
 }
+GREEN_UP = {"--up: #d9b45a;": "--up: #1fe08f;"}
+
+# Phones: card sections become a tight 2-per-row grid (title + icon, whole card taps through)
+COMPACT_CSS = """
+/* Compact card grids on phones */
+@media (max-width: 639px) {
+  .grid:has(> .card--link) { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .grid:has(> .card--link) > .card--link:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .card--link { padding: 16px; min-height: 0; }
+  .card--link p, .card--link .market__tag { display: none; }
+  .card--link .icon { width: 36px; height: 36px; margin-bottom: 12px; }
+  .card--link .icon svg { width: 18px; height: 18px; }
+  .card--link h3, .grid--4 .card--link h3 { font-size: 1.05rem; line-height: 1.2; margin-bottom: 10px; }
+  .card--link .market__top { margin-bottom: 0; }
+  .card--link .market__spark { height: 44px; margin: auto -16px 10px; }
+  .card--link .card__more { margin-top: auto; font-size: .82rem; }
+  .sub-head { margin-top: 36px; }
+}
+"""
+
 VARIANTS = {
-    # name: (colour swaps, replacements applied after the swaps)
-    "gold": (GOLD, {}),
-    "gold-green": (GOLD, {"--up: #d9b45a;": "--up: #1fe08f;"}),  # gold brand, green bullish candles
+    # name: (colour swaps, replacements applied after the swaps, extra CSS)
+    "gold": (GOLD, {}, ""),
+    "gold-green": (GOLD, GREEN_UP, ""),  # gold brand, green bullish candles
+    "gold-green-compact": (GOLD, GREEN_UP, COMPACT_CSS),  # + 2-per-row card grids on phones
 }
 
 
 def build_variant(name, spec):
-    colors, post = spec
+    colors, post, extra_css = spec
     import shutil
     out = ROOT / name
     if out.exists():
@@ -341,7 +362,7 @@ def build_variant(name, spec):
         return text
 
     for f in ["assets/css/style.css", "assets/js/main.js"]:
-        (out / f).write_text(recolor((ROOT / f).read_text()))
+        (out / f).write_text(recolor((ROOT / f).read_text()) + (extra_css if f.endswith(".css") else ""))
     for f in ROOT.glob("*.html"):
         html = recolor(f.read_text())
         html = html.replace('<meta name="viewport"', '<meta name="robots" content="noindex">\n<meta name="viewport"', 1)
