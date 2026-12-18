@@ -27,19 +27,16 @@
 <body class="page-home">
 <a class="skip-link" href="#main">Skip to content</a>
 
-<div class="ticker" role="region" aria-label="Illustrative market prices">
-  <div class="ticker__label"><b>Illustrative</b> · not live</div>
-  <div class="ticker__viewport"><div class="ticker__track" aria-live="off"></div></div>
-</div>
-
 <header class="nav">
   <div class="container nav__inner">
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="drawer" aria-label="Open menu"><span></span></button>
     <a class="brand" href="index.html" aria-label="WallsFX home">
       <img src="assets/img/logo-mark.svg" alt="" width="30" height="30">
       <span>Walls<b>FX</b></span>
     </a>
-    <nav aria-label="Main">
-      <ul class="nav__links">
+    <nav class="nav__main" aria-label="Main">
+      <ul class="nav__links" data-glide>
+        <li class="glide__pill" aria-hidden="true"></li>
           <li><a href="index.html" aria-current="page">Home</a></li>
           <li><a href="about.html">About</a></li>
           <li><a href="careers.html">Careers</a></li>
@@ -48,24 +45,53 @@
       </ul>
     </nav>
     <div class="nav__actions">
+      <div class="search" data-search>
+        <button class="search__btn" type="button" aria-label="Search the site" aria-expanded="false" aria-controls="search-panel"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="5.5" stroke="currentColor" stroke-width="1.7"/><path d="M13.2 13.2L17 17" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+        <div class="search__panel" id="search-panel" role="search">
+          <label class="sr-only" for="search-input">Search WallsFX</label>
+          <input class="search__input" id="search-input" type="search" placeholder="Search markets, pages, help" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
+          <ul class="search__results" id="search-results" role="listbox"></ul>
+        </div>
+      </div>
       <a class="nav__login" href="contact.html?topic=existing-client#form">Log in</a>
-      <a class="btn btn--primary btn--sm" href="contact.html?topic=open-account#form">Open Account</a>
+      <a class="btn btn--primary btn--sm" href="contact.html?topic=open-account#form" data-magnetic>Open Account</a>
     </div>
-    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu"><span></span></button>
   </div>
 </header>
 
-<div class="mobile-menu" id="mobile-menu">
-  <nav aria-label="Mobile">
-    <a class="mm-link" href="index.html" aria-current="page">Home <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-    <a class="mm-link" href="about.html">About <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-    <a class="mm-link" href="careers.html">Careers <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-    <a class="mm-link" href="blog.html">Blog <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-    <a class="mm-link" href="contact.html">Contact <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-  </nav>
-  <div class="btn-row">
-    <a class="btn btn--ghost" href="contact.html?topic=existing-client#form">Log in</a>
-    <a class="btn btn--primary" href="contact.html?topic=open-account#form">Open Account</a>
+<div class="drawer" id="drawer" aria-label="Menu" role="dialog" aria-modal="true">
+  <div class="drawer__backdrop" data-close></div>
+  <div class="drawer__panel">
+    <div class="drawer__head">
+      <span class="brand"><img src="assets/img/logo-mark.svg" alt="" width="26" height="26"><span>Walls<b>FX</b></span></span>
+      <button class="drawer__close" type="button" data-close aria-label="Close menu"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+    </div>
+    <div class="search search--drawer" data-search data-open>
+      <div class="search__panel" role="search">
+        <label class="sr-only" for="drawer-search">Search WallsFX</label>
+        <span class="search__icon" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="5.5" stroke="currentColor" stroke-width="1.7"/><path d="M13.2 13.2L17 17" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>
+        <input class="search__input" id="drawer-search" type="search" placeholder="Search" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="drawer-results" aria-autocomplete="list">
+        <ul class="search__results" id="drawer-results" role="listbox"></ul>
+      </div>
+    </div>
+    <nav aria-label="Mobile">
+      <ul class="drawer__links">
+      <li><a class="drawer__link" href="index.html" aria-current="page">Home<span class="chev" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 3.5L10.5 8 6 12.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+      <li><a class="drawer__link" href="about.html">About<span class="chev" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 3.5L10.5 8 6 12.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+      <li><a class="drawer__link" href="careers.html">Careers<span class="chev" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 3.5L10.5 8 6 12.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+      <li><a class="drawer__link" href="blog.html">Blog<span class="chev" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 3.5L10.5 8 6 12.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+      <li><a class="drawer__link" href="contact.html">Contact<span class="chev" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 3.5L10.5 8 6 12.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+      </ul>
+    </nav>
+    <div class="drawer__cta">
+      <a class="btn btn--primary" href="contact.html?topic=open-account#form">Open Account</a>
+      <a class="btn btn--ghost" href="contact.html?topic=existing-client#form">Log in</a>
+    </div>
+    <div class="drawer__foot">
+      <a href="tel:+96178878232">+961 78 878 232</a>
+      <a href="mailto:customerservice@wallsfx.com">customerservice@wallsfx.com</a>
+      <div class="socials"><a href="https://www.facebook.com/profile.php?id=61555575014213" target="_blank" rel="noopener" aria-label="WallsFX on Facebook (opens in a new tab)"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21h3.1z"/></svg></a><a href="https://www.instagram.com/walls.fx" target="_blank" rel="noopener" aria-label="WallsFX on Instagram (opens in a new tab)"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.7"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor"/></svg></a><a href="https://www.tiktok.com/@walls.fx" target="_blank" rel="noopener" aria-label="WallsFX on TikTok (opens in a new tab)"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 3c.3 2.2 1.6 3.6 3.9 3.8v3c-1.4.1-2.7-.3-3.9-1.1v6.1c0 3.9-3.7 6.4-7.2 5-3.3-1.3-4-5.9-1.2-8.1 1-.8 2.3-1.1 3.6-1v3.1c-.5-.1-1-.1-1.5.1-1.4.5-1.6 2.5-.3 3.2 1.2.7 2.9-.1 3-1.7V3h3.6z"/></svg></a></div>
+    </div>
   </div>
 </div>
 
@@ -79,7 +105,7 @@
   </div>
   <div class="container">
     <div class="hero__content">
-      <p class="pill reveal"><span class="dot" aria-hidden="true"></span> Forex · Stocks · Commodities · Indices</p>
+      <ul class="hero__markets reveal" aria-label="Markets you can trade"><li>Forex</li><li>Stocks</li><li>Commodities</li><li>Indices</li></ul>
       <h1 id="hero-title" class="reveal" style="--i:1">Trade the world's markets <span class="accent">from one account.</span></h1>
       <p class="lead reveal" style="--i:2">WallsFX puts currencies, shares, gold, oil and the major indices on one platform, backed by a team in London and Lebanon you can actually reach. Your premier financial partner in navigating global markets.</p>
       <div class="btn-row reveal" style="--i:3">
@@ -112,36 +138,41 @@
       <h2 id="markets-title">Four markets. One login. No juggling brokers.</h2>
       <p class="lead">Move between currencies, companies, commodities and indices as the opportunity shifts, without opening a second account.</p>
     </div>
-    <div class="grid grid--4" data-stagger>
-      <article class="card card--glow market reveal">
+    <div class="grid grid--4 tilt-grid" data-stagger>
+      <a class="card card--glow card--link market reveal" href="market-forex.html">
         <div class="market__top"><div class="icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z" stroke="currentColor" stroke-width="1.6"/></svg></div><span class="market__tag">FX</span></div>
         <h3>Forex</h3>
         <p class="benefit">The deepest, most liquid market in the world.</p>
         <p>Trade major, minor and cross currency pairs and react to central-bank decisions as they land.</p>
         <div class="market__spark" aria-hidden="true"><canvas></canvas></div>
-      </article>
-      <article class="card card--glow market reveal">
+        <span class="card__more">Learn more <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </a>
+      <a class="card card--glow card--link market reveal" href="market-stocks.html">
         <div class="market__top"><div class="icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 20h18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M4 15l5-5 4 3 7-8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="market__tag">Equities</span></div>
         <h3>Stocks</h3>
         <p class="benefit">Act on earnings, not just headlines.</p>
         <p>Take a position on leading global companies, going long when you see upside or short when you don't.</p>
         <div class="market__spark" aria-hidden="true"><canvas></canvas></div>
-      </article>
-      <article class="card card--glow market reveal">
+        <span class="card__more">Learn more <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </a>
+      <a class="card card--glow card--link market reveal" href="market-commodities.html">
         <div class="market__top"><div class="icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M5.6 18.4l2.8-2.8M15.6 8.4l2.8-2.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div><span class="market__tag">Raw materials</span></div>
         <h3>Commodities</h3>
         <p class="benefit">Gold for shelter, oil for momentum.</p>
         <p>Trade the raw materials that move with inflation, supply shocks and geopolitics.</p>
         <div class="market__spark" aria-hidden="true"><canvas></canvas></div>
-      </article>
-      <article class="card card--glow market reveal">
+        <span class="card__more">Learn more <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </a>
+      <a class="card card--glow card--link market reveal" href="market-indices.html">
         <div class="market__top"><div class="icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="5" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg></div><span class="market__tag">Benchmarks</span></div>
         <h3>Indices</h3>
         <p class="benefit">A whole economy in a single position.</p>
         <p>Trade benchmarks such as the US30 and NAS100 instead of picking individual stocks.</p>
         <div class="market__spark" aria-hidden="true"><canvas></canvas></div>
-      </article>
+        <span class="card__more">Learn more <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </a>
     </div>
+    <div class="section-cta reveal"><p>Trade all four from one account.</p><div class="btn-row"><a class="btn btn--primary" href="contact.html?topic=open-account#form" data-magnetic>Open Account <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="btn btn--ghost" href="contact.html?topic=existing-client#form">Log in</a></div></div>
   </div>
 </section>
 
@@ -168,6 +199,7 @@
         <p>Pick a market, set your size, stop-loss and take-profit, and place your order. Our team is a call away if you want a second pair of eyes.</p>
       </li>
     </ol>
+    <div class="section-cta section-cta--center reveal"><p>Step one takes a few minutes.</p><div class="btn-row"><a class="btn btn--primary" href="contact.html?topic=open-account#form" data-magnetic>Register now <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></div>
   </div>
 </section>
 
@@ -178,42 +210,19 @@
       <h2 id="why-title">A broker built on people, not just a platform</h2>
       <p class="lead">Plenty of brokers give you a login. We give you a team that knows the markets and knows your name.</p>
     </div>
-    <div class="grid grid--3" data-stagger>
-      <article class="card card--glow pillar reveal">
-        <div class="icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2V5z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M4 19a2 2 0 012-2h13" stroke="currentColor" stroke-width="1.6"/></svg></div>
-        <h3>Expertise</h3>
-        <p>Our team works the markets every day. Ask about margin, spreads or a sudden move and you get a straight answer from someone who understands it.</p>
-      </article>
-      <article class="card card--glow pillar reveal">
-        <div class="icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="1.6"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div>
-        <h3>Personalized Service</h3>
-        <p>You are a client, not a ticket number. Reach us by phone, email or in person at our offices in London, Beirut and Baalbek.</p>
-      </article>
-      <article class="card card--glow pillar reveal">
-        <div class="icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div>
-        <h3>Cutting-Edge Technology</h3>
-        <p>Fast order execution, clear charts and risk tools that work as well on your phone as they do on your desk.</p>
-      </article>
+    <div class="grid grid--3 tilt-grid" data-stagger>
+      <a class="card card--glow card--link reveal pillar" href="why-expertise.html"><div class="icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2V5z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M4 19a2 2 0 012-2h13" stroke="currentColor" stroke-width="1.6"/></svg></div><h3>Our expertise</h3><p>Our team works the markets every day. Ask about margin, spreads or a sudden move and get a straight answer.</p><span class="card__more">Learn more <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+<a class="card card--glow card--link reveal pillar" href="why-service.html"><div class="icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="1.6"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div><h3>Personalized service</h3><p>You are a client, not a ticket number. Reach us by phone, email or in person in London, Beirut and Baalbek.</p><span class="card__more">Learn more <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+<a class="card card--glow card--link reveal pillar" href="why-technology.html"><div class="icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div><h3>Cutting-edge technology</h3><p>Fast order execution, clear charts and risk tools that work as well on your phone as on your desk.</p><span class="card__more">Learn more <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
     </div>
-
-    <div class="values" data-stagger>
-      <div class="value reveal">
-        <span class="value__idx">01</span>
-        <div><h3>Integrity &amp; Ethics</h3><p>Clear pricing, honest risk warnings and no pressure to trade. If a product isn't right for you, we'll tell you.</p></div>
-      </div>
-      <div class="value reveal">
-        <span class="value__idx">02</span>
-        <div><h3>Excellence in Client Service</h3><p>Questions get answered by people who can fix them, and we follow up until they're resolved.</p></div>
-      </div>
-      <div class="value reveal">
-        <span class="value__idx">03</span>
-        <div><h3>Innovation &amp; Tech</h3><p>We keep improving our tools so placing, managing and reviewing a trade takes fewer taps and less guesswork.</p></div>
-      </div>
-      <div class="value reveal">
-        <span class="value__idx">04</span>
-        <div><h3>Client-Centric Solutions</h3><p>Your goals and experience shape the account, the support and the education we offer you.</p></div>
-      </div>
+    <h3 class="sub-head reveal">The values behind every decision</h3>
+    <div class="grid grid--4 tilt-grid" data-stagger>
+      <a class="card card--glow card--link reveal" href="value-integrity.html"><div class="icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v18M5 21h14M4 7h16M7 7l-3 7a3 3 0 006 0L7 7zM17 7l-3 7a3 3 0 006 0l-3-7z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h3>Integrity & Ethics</h3><p>Clear pricing, honest risk warnings and no pressure to trade. If a product isn't right for you, we'll tell you.</p><span class="card__more">Learn more <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+<a class="card card--glow card--link reveal" href="value-service.html"><div class="icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></div><h3>Excellence in Client Service</h3><p>Questions get answered by people who can fix them, and we follow up until they're resolved.</p><span class="card__more">Learn more <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+<a class="card card--glow card--link reveal" href="value-innovation.html"><div class="icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M5.6 18.4l2.8-2.8M15.6 8.4l2.8-2.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div><h3>Innovation & Tech</h3><p>We keep improving our tools so placing, managing and reviewing a trade takes fewer taps and less guesswork.</p><span class="card__more">Learn more <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+<a class="card card--glow card--link reveal" href="value-client.html"><div class="icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="5" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg></div><h3>Client-Centric Solutions</h3><p>Your goals and experience shape the account, the support and the education we offer you.</p><span class="card__more">Learn more <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
     </div>
+    <div class="section-cta reveal"><p>Experience it for yourself.</p><div class="btn-row"><a class="btn btn--primary" href="contact.html?topic=open-account#form" data-magnetic>Open Account <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="btn btn--ghost" href="about.html">About WallsFX</a></div></div>
   </div>
 </section>
 
@@ -231,15 +240,16 @@
       <a class="btn btn--primary" href="contact.html?topic=open-account#form">Open Account <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     </div>
     <div class="reveal" style="--i:1">
-      <div class="mock" role="img" aria-label="Illustration of the WallsFX trading dashboard showing a gold price chart, a watchlist and buy and sell buttons">
+      <div class="mock is-loading" data-skeleton role="group" aria-label="Illustration of the WallsFX trading dashboard showing a gold price chart, a watchlist and buy and sell buttons">
         <div class="mock__bar"><span class="mock__dots"><i></i><i></i><i></i></span> WallsFX · Trading dashboard</div>
         <div class="mock__body">
           <div class="mock__chart">
             <div class="mock__head">
               <div><div class="mock__sym">XAU/USD · Gold</div><div><span class="mock__px" data-mock-px>4,128.50</span> <span class="num up" data-mock-chg>+0.00%</span></div></div>
-              <div class="mock__tf"><span>1m</span><span class="on">15m</span><span>1h</span><span>4h</span><span>1D</span></div>
+              <div class="mock__tf seg" data-glide role="group" aria-label="Chart timeframe"><span class="glide__pill" aria-hidden="true"></span><button type="button">1m</button><button type="button" aria-pressed="true">15m</button><button type="button">1h</button><button type="button">4h</button><button type="button">1D</button></div>
             </div>
             <div class="mock__canvas"><canvas id="mock-canvas"></canvas></div>
+            <label class="switch switch--sm"><input type="checkbox" checked data-sltp><span class="switch__track" aria-hidden="true"><span class="switch__thumb"></span></span><span>Show stop-loss / take-profit</span></label>
           </div>
           <div class="mock__side">
             <div class="mock__label">Watchlist</div>
@@ -254,6 +264,7 @@
             </div>
           </div>
         </div>
+        <div class="skeleton" aria-hidden="true"><div class="sk sk--title"></div><div class="sk sk--px"></div><div class="sk sk--chart"></div><div class="sk-side"><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk sk--btn"></div></div></div>
         <div class="mock__foot"><span>Balance <span class="num">—</span></span><span>Equity <span class="num">—</span></span><span>Free margin <span class="num">—</span></span></div>
       </div>
       <p class="mock__note">Illustration with simulated prices. Not live data.</p>
@@ -297,6 +308,7 @@
         </article>
       </div>
     </div>
+    <div class="section-cta reveal"><p>Prefer to talk first? Call, email or visit.</p><div class="btn-row"><a class="btn btn--primary" href="contact.html?topic=open-account#form">Open Account <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="btn btn--ghost" href="contact.html">Contact us</a></div></div>
   </div>
 </section>
 
@@ -334,20 +346,22 @@
         <a class="btn btn--ghost" href="careers.html">See careers <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       </div>
     </div>
-    <div class="orb reveal" style="--i:1" aria-hidden="true">
-      <svg viewBox="0 0 400 400" fill="none">
-        <defs>
-          <radialGradient id="og1" cx="50%" cy="40%" r="60%"><stop offset="0" stop-color="#1fe08f" stop-opacity=".35"/><stop offset="1" stop-color="#1fe08f" stop-opacity="0"/></radialGradient>
-        </defs>
-        <circle cx="200" cy="200" r="190" fill="url(#og1)"/>
-        <g stroke="#1fe08f" stroke-opacity=".25">
-          <ellipse cx="200" cy="200" rx="160" ry="60"><animateTransform attributeName="transform" type="rotate" from="0 200 200" to="360 200 200" dur="40s" repeatCount="indefinite"/></ellipse>
-          <ellipse cx="200" cy="200" rx="160" ry="60" transform="rotate(60 200 200)"><animateTransform attributeName="transform" type="rotate" from="60 200 200" to="420 200 200" dur="55s" repeatCount="indefinite"/></ellipse>
-          <ellipse cx="200" cy="200" rx="160" ry="60" transform="rotate(120 200 200)"><animateTransform attributeName="transform" type="rotate" from="120 200 200" to="-240 200 200" dur="70s" repeatCount="indefinite"/></ellipse>
-          <circle cx="200" cy="200" r="100" stroke-dasharray="2 6"/>
+    <div class="candles-art reveal" style="--i:1" aria-hidden="true">
+      <svg viewBox="0 0 400 320" fill="none">
+        <defs><linearGradient id="cg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3cf0a3"/><stop offset="1" stop-color="#12b872"/></linearGradient>
+        <radialGradient id="cglow" cx="50%" cy="45%" r="50%"><stop offset="0" stop-color="#1fe08f" stop-opacity=".22"/><stop offset="1" stop-color="#1fe08f" stop-opacity="0"/></radialGradient></defs>
+        <rect width="400" height="320" fill="url(#cglow)"/>
+        <g stroke="rgba(255,255,255,.06)"><path d="M0 80h400M0 160h400M0 240h400"/></g>
+        <g class="grow">
+          <g style="--d:0"><line x1="40" y1="230" x2="40" y2="290" stroke="#1fe08f"/><rect x="28" y="245" width="24" height="35" rx="3" fill="url(#cg)"/></g>
+          <g style="--d:1"><line x1="95" y1="210" x2="95" y2="275" stroke="#ff5c63"/><rect x="83" y="222" width="24" height="30" rx="3" fill="#ff5c63"/></g>
+          <g style="--d:2"><line x1="150" y1="170" x2="150" y2="255" stroke="#1fe08f"/><rect x="138" y="185" width="24" height="55" rx="3" fill="url(#cg)"/></g>
+          <g style="--d:3"><line x1="205" y1="140" x2="205" y2="210" stroke="#1fe08f"/><rect x="193" y="152" width="24" height="45" rx="3" fill="url(#cg)"/></g>
+          <g style="--d:4"><line x1="260" y1="120" x2="260" y2="175" stroke="#ff5c63"/><rect x="248" y="130" width="24" height="28" rx="3" fill="#ff5c63"/></g>
+          <g style="--d:5"><line x1="315" y1="50" x2="315" y2="165" stroke="#1fe08f"/><rect x="303" y="68" width="24" height="85" rx="3" fill="url(#cg)"/></g>
         </g>
-        <circle cx="200" cy="200" r="34" fill="#0b0e11" stroke="#1fe08f" stroke-opacity=".6"/>
-        <path d="M184 194l6 14 6-10 6 10 6-14" stroke="#1fe08f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <path class="trend" d="M40 262 L95 237 L150 212 L205 175 L260 144 L315 110 L370 70" stroke="#8ff5c6" stroke-width="2" stroke-dasharray="4 6" stroke-opacity=".7"/>
+        <circle cx="370" cy="70" r="5" fill="#1fe08f"/>
       </svg>
     </div>
   </div>
@@ -426,6 +440,12 @@
   </div>
 </footer>
 
+<nav class="sticky-cta" aria-label="Get started">
+  <a class="btn btn--ghost btn--sm" href="contact.html?topic=existing-client#form">Log in</a>
+  <a class="btn btn--primary btn--sm" href="contact.html?topic=open-account#form">Open Account</a>
+</nav>
+
+<script src="assets/js/search-index.js" defer></script>
 <script src="assets/js/main.js" defer></script>
 </body>
 </html>

@@ -12,6 +12,10 @@ Each page file starts with a JSON header comment, e.g.
 import json
 import pathlib
 import re
+import sys
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import details  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC = ROOT / "_src" / "pages"
@@ -32,6 +36,9 @@ NAV = [
 ]
 
 ICONS = {
+    "chev": '<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 3.5L10.5 8 6 12.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    "search": '<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="5.5" stroke="currentColor" stroke-width="1.7"/><path d="M13.2 13.2L17 17" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>',
+    "close": '<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>',
     "arrow": '<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     "check": '<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     "shield": '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3l7 3v6c0 4.4-3 7.7-7 9-4-1.3-7-4.6-7-9V6l7-3z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
@@ -78,45 +85,83 @@ def header(active):
         f'          <li><a href="{href}"{CUR if key == active else ""}>{label}</a></li>'
         for key, href, label in NAV
     )
-    mlinks = "\n".join(
-        f'    <a class="mm-link" href="{href}"{CUR if key == active else ""}>{label} {ICONS["arrow"]}</a>'
+    dlinks = "\n".join(
+        f'      <li><a class="drawer__link" href="{href}"{CUR if key == active else ""}>{label}<span class="chev" aria-hidden="true">{ICONS["chev"]}</span></a></li>'
         for key, href, label in NAV
+    )
+    socials = "".join(
+        f'<a href="{url}" target="_blank" rel="noopener" aria-label="WallsFX on {name} (opens in a new tab)">{ICONS[ic]}</a>'
+        for name, url, ic in SOCIALS
     )
     return f"""<a class="skip-link" href="#main">Skip to content</a>
 
-<div class="ticker" role="region" aria-label="Illustrative market prices">
-  <div class="ticker__label"><b>Illustrative</b> · not live</div>
-  <div class="ticker__viewport"><div class="ticker__track" aria-live="off"></div></div>
-</div>
-
 <header class="nav">
   <div class="container nav__inner">
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="drawer" aria-label="Open menu"><span></span></button>
     <a class="brand" href="index.html" aria-label="WallsFX home">
       <img src="assets/img/logo-mark.svg" alt="" width="30" height="30">
       <span>Walls<b>FX</b></span>
     </a>
-    <nav aria-label="Main">
-      <ul class="nav__links">
+    <nav class="nav__main" aria-label="Main">
+      <ul class="nav__links" data-glide>
+        <li class="glide__pill" aria-hidden="true"></li>
 {links}
       </ul>
     </nav>
     <div class="nav__actions">
+      <div class="search" data-search>
+        <button class="search__btn" type="button" aria-label="Search the site" aria-expanded="false" aria-controls="search-panel">{ICONS["search"]}</button>
+        <div class="search__panel" id="search-panel" role="search">
+          <label class="sr-only" for="search-input">Search WallsFX</label>
+          <input class="search__input" id="search-input" type="search" placeholder="Search markets, pages, help" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
+          <ul class="search__results" id="search-results" role="listbox"></ul>
+        </div>
+      </div>
       <a class="nav__login" href="{LOGIN_URL}">Log in</a>
-      <a class="btn btn--primary btn--sm" href="{OPEN_ACCOUNT_URL}">Open Account</a>
+      <a class="btn btn--primary btn--sm" href="{OPEN_ACCOUNT_URL}" data-magnetic>Open Account</a>
     </div>
-    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu"><span></span></button>
   </div>
 </header>
 
-<div class="mobile-menu" id="mobile-menu">
-  <nav aria-label="Mobile">
-{mlinks}
-  </nav>
-  <div class="btn-row">
-    <a class="btn btn--ghost" href="{LOGIN_URL}">Log in</a>
-    <a class="btn btn--primary" href="{OPEN_ACCOUNT_URL}">Open Account</a>
+<div class="drawer" id="drawer" aria-label="Menu" role="dialog" aria-modal="true">
+  <div class="drawer__backdrop" data-close></div>
+  <div class="drawer__panel">
+    <div class="drawer__head">
+      <span class="brand"><img src="assets/img/logo-mark.svg" alt="" width="26" height="26"><span>Walls<b>FX</b></span></span>
+      <button class="drawer__close" type="button" data-close aria-label="Close menu">{ICONS["close"]}</button>
+    </div>
+    <div class="search search--drawer" data-search data-open>
+      <div class="search__panel" role="search">
+        <label class="sr-only" for="drawer-search">Search WallsFX</label>
+        <span class="search__icon" aria-hidden="true">{ICONS["search"]}</span>
+        <input class="search__input" id="drawer-search" type="search" placeholder="Search" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="drawer-results" aria-autocomplete="list">
+        <ul class="search__results" id="drawer-results" role="listbox"></ul>
+      </div>
+    </div>
+    <nav aria-label="Mobile">
+      <ul class="drawer__links">
+{dlinks}
+      </ul>
+    </nav>
+    <div class="drawer__cta">
+      <a class="btn btn--primary" href="{OPEN_ACCOUNT_URL}">Open Account</a>
+      <a class="btn btn--ghost" href="{LOGIN_URL}">Log in</a>
+    </div>
+    <div class="drawer__foot">
+      <a href="tel:+96178878232">+961 78 878 232</a>
+      <a href="mailto:customerservice@wallsfx.com">customerservice@wallsfx.com</a>
+      <div class="socials">{socials}</div>
+    </div>
   </div>
 </div>
+"""
+
+
+def sticky_bar():
+    return f"""<nav class="sticky-cta" aria-label="Get started">
+  <a class="btn btn--ghost btn--sm" href="{LOGIN_URL}">Log in</a>
+  <a class="btn btn--primary btn--sm" href="{OPEN_ACCOUNT_URL}">Open Account</a>
+</nav>
 """
 
 
@@ -218,23 +263,42 @@ def page(meta, body):
 </main>
 
 {footer()}
+{sticky_bar()}
+<script src="assets/js/search-index.js" defer></script>
 <script src="assets/js/main.js" defer></script>
 </body>
 </html>
 """
 
 
+def expand(body):
+    body = re.sub(r"\{\{cards:(\w+)(?::([\w ]+))?\}\}",
+                  lambda m: "\n".join(details.card(d, (" " + m.group(2)) if m.group(2) else "") for d in details.by_group(m.group(1))), body)
+    body = body.replace("{{OPEN_ACCOUNT_URL}}", OPEN_ACCOUNT_URL).replace("{{LOGIN_URL}}", LOGIN_URL)
+    body = body.replace("{{RISK_WARNING}}", RISK_WARNING)
+    return re.sub(r"\{\{icon:(\w+)\}\}", icon, body)
+
+
 def main():
-    for f in sorted(SRC.glob("*.html")):
-        text = f.read_text()
+    sources = [f.read_text() for f in sorted(SRC.glob("*.html"))] + [details.render(d) for d in details.DETAILS]
+    index = []
+    for text in sources:
         m = re.match(r"<!--(\{.*?\})-->\n", text, re.S)
         meta = json.loads(m.group(1))
-        body = text[m.end():]
-        body = body.replace("{{OPEN_ACCOUNT_URL}}", OPEN_ACCOUNT_URL).replace("{{LOGIN_URL}}", LOGIN_URL)
-        body = body.replace("{{RISK_WARNING}}", RISK_WARNING)
-        body = re.sub(r"\{\{icon:(\w+)\}\}", icon, body)
+        body = expand(text[m.end():])
         (ROOT / meta["out"]).write_text(page(meta, body))
+        if not meta.get("noindex"):
+            index.append({"t": meta["title"].split(" | ")[0], "d": meta["description"], "u": meta["out"]})
         print("wrote", meta["out"])
+    extra = [
+        {"t": "How it works: register, fund, trade", "d": "Open an account in three steps.", "u": "index.html#how-it-works"},
+        {"t": "Our offices", "d": "London, Beirut and Baalbek addresses and maps.", "u": "index.html#presence"},
+        {"t": "Open roles", "d": "Current job openings at WallsFX.", "u": "careers.html#roles"},
+        {"t": "Regulation and client protection", "d": "Licensing, client funds and complaints.", "u": "about.html#regulation"},
+        {"t": "Open an account", "d": "Start your application with WallsFX.", "u": OPEN_ACCOUNT_URL},
+    ]
+    (ROOT / "assets/js/search-index.js").write_text(
+        "/* Generated by _src/build.py */\nwindow.WFX_INDEX = " + json.dumps(index + extra, ensure_ascii=False) + ";\n")
 
 
 if __name__ == "__main__":

@@ -8,7 +8,7 @@
   </div>
   <div class="container">
     <div class="hero__content">
-      <p class="pill reveal"><span class="dot" aria-hidden="true"></span> Forex · Stocks · Commodities · Indices</p>
+      <ul class="hero__markets reveal" aria-label="Markets you can trade"><li>Forex</li><li>Stocks</li><li>Commodities</li><li>Indices</li></ul>
       <h1 id="hero-title" class="reveal" style="--i:1">Trade the world's markets <span class="accent">from one account.</span></h1>
       <p class="lead reveal" style="--i:2">WallsFX puts currencies, shares, gold, oil and the major indices on one platform, backed by a team in London and Lebanon you can actually reach. Your premier financial partner in navigating global markets.</p>
       <div class="btn-row reveal" style="--i:3">
@@ -41,36 +41,41 @@
       <h2 id="markets-title">Four markets. One login. No juggling brokers.</h2>
       <p class="lead">Move between currencies, companies, commodities and indices as the opportunity shifts, without opening a second account.</p>
     </div>
-    <div class="grid grid--4" data-stagger>
-      <article class="card card--glow market reveal">
+    <div class="grid grid--4 tilt-grid" data-stagger>
+      <a class="card card--glow card--link market reveal" href="market-forex.html">
         <div class="market__top"><div class="icon">{{icon:globe}}</div><span class="market__tag">FX</span></div>
         <h3>Forex</h3>
         <p class="benefit">The deepest, most liquid market in the world.</p>
         <p>Trade major, minor and cross currency pairs and react to central-bank decisions as they land.</p>
         <div class="market__spark" aria-hidden="true"><canvas></canvas></div>
-      </article>
-      <article class="card card--glow market reveal">
+        <span class="card__more">Learn more {{icon:arrow}}</span>
+      </a>
+      <a class="card card--glow card--link market reveal" href="market-stocks.html">
         <div class="market__top"><div class="icon">{{icon:chart}}</div><span class="market__tag">Equities</span></div>
         <h3>Stocks</h3>
         <p class="benefit">Act on earnings, not just headlines.</p>
         <p>Take a position on leading global companies, going long when you see upside or short when you don't.</p>
         <div class="market__spark" aria-hidden="true"><canvas></canvas></div>
-      </article>
-      <article class="card card--glow market reveal">
+        <span class="card__more">Learn more {{icon:arrow}}</span>
+      </a>
+      <a class="card card--glow card--link market reveal" href="market-commodities.html">
         <div class="market__top"><div class="icon">{{icon:spark}}</div><span class="market__tag">Raw materials</span></div>
         <h3>Commodities</h3>
         <p class="benefit">Gold for shelter, oil for momentum.</p>
         <p>Trade the raw materials that move with inflation, supply shocks and geopolitics.</p>
         <div class="market__spark" aria-hidden="true"><canvas></canvas></div>
-      </article>
-      <article class="card card--glow market reveal">
+        <span class="card__more">Learn more {{icon:arrow}}</span>
+      </a>
+      <a class="card card--glow card--link market reveal" href="market-indices.html">
         <div class="market__top"><div class="icon">{{icon:target}}</div><span class="market__tag">Benchmarks</span></div>
         <h3>Indices</h3>
         <p class="benefit">A whole economy in a single position.</p>
         <p>Trade benchmarks such as the US30 and NAS100 instead of picking individual stocks.</p>
         <div class="market__spark" aria-hidden="true"><canvas></canvas></div>
-      </article>
+        <span class="card__more">Learn more {{icon:arrow}}</span>
+      </a>
     </div>
+    <div class="section-cta reveal"><p>Trade all four from one account.</p><div class="btn-row"><a class="btn btn--primary" href="{{OPEN_ACCOUNT_URL}}" data-magnetic>Open Account {{icon:arrow}}</a><a class="btn btn--ghost" href="{{LOGIN_URL}}">Log in</a></div></div>
   </div>
 </section>
 
@@ -97,6 +102,7 @@
         <p>Pick a market, set your size, stop-loss and take-profit, and place your order. Our team is a call away if you want a second pair of eyes.</p>
       </li>
     </ol>
+    <div class="section-cta section-cta--center reveal"><p>Step one takes a few minutes.</p><div class="btn-row"><a class="btn btn--primary" href="{{OPEN_ACCOUNT_URL}}" data-magnetic>Register now {{icon:arrow}}</a></div></div>
   </div>
 </section>
 
@@ -107,42 +113,14 @@
       <h2 id="why-title">A broker built on people, not just a platform</h2>
       <p class="lead">Plenty of brokers give you a login. We give you a team that knows the markets and knows your name.</p>
     </div>
-    <div class="grid grid--3" data-stagger>
-      <article class="card card--glow pillar reveal">
-        <div class="icon">{{icon:book}}</div>
-        <h3>Expertise</h3>
-        <p>Our team works the markets every day. Ask about margin, spreads or a sudden move and you get a straight answer from someone who understands it.</p>
-      </article>
-      <article class="card card--glow pillar reveal">
-        <div class="icon">{{icon:user}}</div>
-        <h3>Personalized Service</h3>
-        <p>You are a client, not a ticket number. Reach us by phone, email or in person at our offices in London, Beirut and Baalbek.</p>
-      </article>
-      <article class="card card--glow pillar reveal">
-        <div class="icon">{{icon:chip}}</div>
-        <h3>Cutting-Edge Technology</h3>
-        <p>Fast order execution, clear charts and risk tools that work as well on your phone as they do on your desk.</p>
-      </article>
+    <div class="grid grid--3 tilt-grid" data-stagger>
+      {{cards:why:pillar}}
     </div>
-
-    <div class="values" data-stagger>
-      <div class="value reveal">
-        <span class="value__idx">01</span>
-        <div><h3>Integrity &amp; Ethics</h3><p>Clear pricing, honest risk warnings and no pressure to trade. If a product isn't right for you, we'll tell you.</p></div>
-      </div>
-      <div class="value reveal">
-        <span class="value__idx">02</span>
-        <div><h3>Excellence in Client Service</h3><p>Questions get answered by people who can fix them, and we follow up until they're resolved.</p></div>
-      </div>
-      <div class="value reveal">
-        <span class="value__idx">03</span>
-        <div><h3>Innovation &amp; Tech</h3><p>We keep improving our tools so placing, managing and reviewing a trade takes fewer taps and less guesswork.</p></div>
-      </div>
-      <div class="value reveal">
-        <span class="value__idx">04</span>
-        <div><h3>Client-Centric Solutions</h3><p>Your goals and experience shape the account, the support and the education we offer you.</p></div>
-      </div>
+    <h3 class="sub-head reveal">The values behind every decision</h3>
+    <div class="grid grid--4 tilt-grid" data-stagger>
+      {{cards:values}}
     </div>
+    <div class="section-cta reveal"><p>Experience it for yourself.</p><div class="btn-row"><a class="btn btn--primary" href="{{OPEN_ACCOUNT_URL}}" data-magnetic>Open Account {{icon:arrow}}</a><a class="btn btn--ghost" href="about.html">About WallsFX</a></div></div>
   </div>
 </section>
 
@@ -160,15 +138,16 @@
       <a class="btn btn--primary" href="{{OPEN_ACCOUNT_URL}}">Open Account {{icon:arrow}}</a>
     </div>
     <div class="reveal" style="--i:1">
-      <div class="mock" role="img" aria-label="Illustration of the WallsFX trading dashboard showing a gold price chart, a watchlist and buy and sell buttons">
+      <div class="mock is-loading" data-skeleton role="group" aria-label="Illustration of the WallsFX trading dashboard showing a gold price chart, a watchlist and buy and sell buttons">
         <div class="mock__bar"><span class="mock__dots"><i></i><i></i><i></i></span> WallsFX · Trading dashboard</div>
         <div class="mock__body">
           <div class="mock__chart">
             <div class="mock__head">
               <div><div class="mock__sym">XAU/USD · Gold</div><div><span class="mock__px" data-mock-px>4,128.50</span> <span class="num up" data-mock-chg>+0.00%</span></div></div>
-              <div class="mock__tf"><span>1m</span><span class="on">15m</span><span>1h</span><span>4h</span><span>1D</span></div>
+              <div class="mock__tf seg" data-glide role="group" aria-label="Chart timeframe"><span class="glide__pill" aria-hidden="true"></span><button type="button">1m</button><button type="button" aria-pressed="true">15m</button><button type="button">1h</button><button type="button">4h</button><button type="button">1D</button></div>
             </div>
             <div class="mock__canvas"><canvas id="mock-canvas"></canvas></div>
+            <label class="switch switch--sm"><input type="checkbox" checked data-sltp><span class="switch__track" aria-hidden="true"><span class="switch__thumb"></span></span><span>Show stop-loss / take-profit</span></label>
           </div>
           <div class="mock__side">
             <div class="mock__label">Watchlist</div>
@@ -183,6 +162,7 @@
             </div>
           </div>
         </div>
+        <div class="skeleton" aria-hidden="true"><div class="sk sk--title"></div><div class="sk sk--px"></div><div class="sk sk--chart"></div><div class="sk-side"><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk sk--btn"></div></div></div>
         <div class="mock__foot"><span>Balance <span class="num">—</span></span><span>Equity <span class="num">—</span></span><span>Free margin <span class="num">—</span></span></div>
       </div>
       <p class="mock__note">Illustration with simulated prices. Not live data.</p>
@@ -226,6 +206,7 @@
         </article>
       </div>
     </div>
+    <div class="section-cta reveal"><p>Prefer to talk first? Call, email or visit.</p><div class="btn-row"><a class="btn btn--primary" href="{{OPEN_ACCOUNT_URL}}">Open Account {{icon:arrow}}</a><a class="btn btn--ghost" href="contact.html">Contact us</a></div></div>
   </div>
 </section>
 
@@ -263,20 +244,22 @@
         <a class="btn btn--ghost" href="careers.html">See careers {{icon:arrow}}</a>
       </div>
     </div>
-    <div class="orb reveal" style="--i:1" aria-hidden="true">
-      <svg viewBox="0 0 400 400" fill="none">
-        <defs>
-          <radialGradient id="og1" cx="50%" cy="40%" r="60%"><stop offset="0" stop-color="#1fe08f" stop-opacity=".35"/><stop offset="1" stop-color="#1fe08f" stop-opacity="0"/></radialGradient>
-        </defs>
-        <circle cx="200" cy="200" r="190" fill="url(#og1)"/>
-        <g stroke="#1fe08f" stroke-opacity=".25">
-          <ellipse cx="200" cy="200" rx="160" ry="60"><animateTransform attributeName="transform" type="rotate" from="0 200 200" to="360 200 200" dur="40s" repeatCount="indefinite"/></ellipse>
-          <ellipse cx="200" cy="200" rx="160" ry="60" transform="rotate(60 200 200)"><animateTransform attributeName="transform" type="rotate" from="60 200 200" to="420 200 200" dur="55s" repeatCount="indefinite"/></ellipse>
-          <ellipse cx="200" cy="200" rx="160" ry="60" transform="rotate(120 200 200)"><animateTransform attributeName="transform" type="rotate" from="120 200 200" to="-240 200 200" dur="70s" repeatCount="indefinite"/></ellipse>
-          <circle cx="200" cy="200" r="100" stroke-dasharray="2 6"/>
+    <div class="candles-art reveal" style="--i:1" aria-hidden="true">
+      <svg viewBox="0 0 400 320" fill="none">
+        <defs><linearGradient id="cg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3cf0a3"/><stop offset="1" stop-color="#12b872"/></linearGradient>
+        <radialGradient id="cglow" cx="50%" cy="45%" r="50%"><stop offset="0" stop-color="#1fe08f" stop-opacity=".22"/><stop offset="1" stop-color="#1fe08f" stop-opacity="0"/></radialGradient></defs>
+        <rect width="400" height="320" fill="url(#cglow)"/>
+        <g stroke="rgba(255,255,255,.06)"><path d="M0 80h400M0 160h400M0 240h400"/></g>
+        <g class="grow">
+          <g style="--d:0"><line x1="40" y1="230" x2="40" y2="290" stroke="#1fe08f"/><rect x="28" y="245" width="24" height="35" rx="3" fill="url(#cg)"/></g>
+          <g style="--d:1"><line x1="95" y1="210" x2="95" y2="275" stroke="#ff5c63"/><rect x="83" y="222" width="24" height="30" rx="3" fill="#ff5c63"/></g>
+          <g style="--d:2"><line x1="150" y1="170" x2="150" y2="255" stroke="#1fe08f"/><rect x="138" y="185" width="24" height="55" rx="3" fill="url(#cg)"/></g>
+          <g style="--d:3"><line x1="205" y1="140" x2="205" y2="210" stroke="#1fe08f"/><rect x="193" y="152" width="24" height="45" rx="3" fill="url(#cg)"/></g>
+          <g style="--d:4"><line x1="260" y1="120" x2="260" y2="175" stroke="#ff5c63"/><rect x="248" y="130" width="24" height="28" rx="3" fill="#ff5c63"/></g>
+          <g style="--d:5"><line x1="315" y1="50" x2="315" y2="165" stroke="#1fe08f"/><rect x="303" y="68" width="24" height="85" rx="3" fill="url(#cg)"/></g>
         </g>
-        <circle cx="200" cy="200" r="34" fill="#0b0e11" stroke="#1fe08f" stroke-opacity=".6"/>
-        <path d="M184 194l6 14 6-10 6 10 6-14" stroke="#1fe08f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <path class="trend" d="M40 262 L95 237 L150 212 L205 175 L260 144 L315 110 L370 70" stroke="#8ff5c6" stroke-width="2" stroke-dasharray="4 6" stroke-opacity=".7"/>
+        <circle cx="370" cy="70" r="5" fill="#1fe08f"/>
       </svg>
     </div>
   </div>

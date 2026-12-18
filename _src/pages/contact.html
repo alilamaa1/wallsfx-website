@@ -43,8 +43,9 @@
           <div class="field"><label for="country">Country of residence</label><input id="country" name="country" autocomplete="country-name"></div>
         </div>
         <div class="field"><label for="message">Message</label><textarea id="message" name="message" required></textarea></div>
-        <label class="check"><input type="checkbox" name="consent" required> <span>I agree that WallsFX may contact me about my enquiry, as described in the <a href="privacy.html" class="text-link">Privacy Policy</a>.</span></label>
-        <button class="btn btn--primary" type="submit" data-magnetic>Send message {{icon:arrow}}</button>
+        <label class="switch"><input type="checkbox" id="consent" name="consent" required><span class="switch__track" aria-hidden="true"><span class="switch__thumb"></span></span><span>I agree that WallsFX may contact me about my enquiry, as described in the <a href="privacy.html" class="text-link">Privacy Policy</a>.</span></label>
+        <label class="switch"><input type="checkbox" id="insights" name="insights"><span class="switch__track" aria-hidden="true"><span class="switch__thumb"></span></span><span>Send me occasional market insights by email (optional).</span></label>
+        <button class="btn btn--primary btn--progress" type="submit"><span class="btn__label">Send message {{icon:arrow}}</span><span class="btn__bar" aria-hidden="true"></span><span class="btn__done" aria-hidden="true">{{icon:check}} Ready to send</span></button>
         <p class="form-status" role="status" aria-live="polite"></p>
         <p class="hint" style="font-size:.8rem;color:var(--faint);margin:0">Sending opens your email app with your message ready to go.</p>
       </form>
