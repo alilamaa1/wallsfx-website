@@ -94,7 +94,6 @@
         else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
       }
     });
-    window.addEventListener("resize", function () { if (window.innerWidth >= 960 && drawer.classList.contains("is-open")) setDrawer(false); });
   }
 
   /* ---------- Tap pill glide ---------- */

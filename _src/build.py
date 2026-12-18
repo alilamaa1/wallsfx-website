@@ -224,7 +224,16 @@ def footer():
 """
 
 
+def asset_version():
+    import hashlib
+    h = hashlib.sha1()
+    for f in ["assets/css/style.css", "assets/js/main.js"]:
+        h.update((ROOT / f).read_bytes())
+    return h.hexdigest()[:8]
+
+
 def page(meta, body):
+    v = asset_version()
     title = meta["title"]
     desc = meta["description"]
     out = meta["out"]
@@ -254,7 +263,7 @@ def page(meta, body):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Inter+Tight:wght@500;600;700&amp;display=swap">
-<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/style.css?v={v}">
 <script>document.documentElement.classList.add("js")</script>
 {meta.get("head", "")}</head>
 <body class="{body_class}">
@@ -265,8 +274,8 @@ def page(meta, body):
 
 {footer()}
 {sticky_bar()}
-<script src="assets/js/search-index.js" defer></script>
-<script src="assets/js/main.js" defer></script>
+<script src="assets/js/search-index.js?v={v}" defer></script>
+<script src="assets/js/main.js?v={v}" defer></script>
 </body>
 </html>
 """
