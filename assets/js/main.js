@@ -600,7 +600,7 @@
   });
 
   /* ---------- Concentric corners ----------
-     A rounded element inside a rounded container shares the container's corner centre:
+     All four corners share one radius. A rounded element inside a rounded container shares the container's corner centre:
      inner radius = outer radius - gap, where gap = distance to the container's edge plus its border.
      It never drops below half the container's radius, and as the gap grows it eases back to the
      element's own radius, reaching it fully once the gap is twice the container's radius. */
@@ -626,13 +626,13 @@
       if (!p || p === document.body || R <= 0) return;
       var bw = num(pcs.borderTopWidth);
       var gT = r.top - pr.top, gB = pr.bottom - r.bottom, gL = r.left - pr.left, gR = pr.right - r.right;
-      // each corner uses the larger of its two gaps (the border is part of the gap)
-      var corners = [Math.max(gT, gL), Math.max(gT, gR), Math.max(gB, gR), Math.max(gB, gL)].map(function (g) {
-        g = Math.max(g, bw);
-        var conc = Math.max(R - g, R / 2);
-        var t = Math.min(1, Math.max(0, g / (2 * R)));
-        return Math.max(0, conc + (own - conc) * ease(t));
-      });
+      // One radius for all four corners, taken from the corner closest to the container,
+      // so a button keeps even corners even when it sits beside a sibling.
+      var g = Math.max(bw, Math.min(Math.max(gT, gL), Math.max(gT, gR), Math.max(gB, gR), Math.max(gB, gL)));
+      var conc = Math.max(R - g, R / 2);
+      var t = Math.min(1, Math.max(0, g / (2 * R)));
+      var rad = Math.max(0, conc + (own - conc) * ease(t));
+      var corners = [rad, rad, rad, rad];
       el.style.borderRadius = corners.map(function (v) { return v.toFixed(1) + "px"; }).join(" ");
     });
   }
