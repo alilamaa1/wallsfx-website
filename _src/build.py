@@ -338,16 +338,149 @@ COMPACT_CSS = """
 }
 """
 
+# Website Design Field Guide pass (G-numbers refer to the guide's entries), on top of gold-green-compact
+FIELD_POST = {
+    # G143: drop small labels that only restate the heading under them
+    '<p class="eyebrow">Markets</p>\n': "", '<p class="eyebrow">How it works</p>\n': "",
+    '<p class="eyebrow">Global presence</p>\n': "", '<p class="eyebrow">Clients</p>\n': "",
+    '<p class="eyebrow">Our values</p>\n': "", '<p class="eyebrow">Open roles</p>\n': "",
+    '<p class="eyebrow">How we work</p>\n': "",
+    # G156: "real" as filler -> specifics
+    "Real addresses, real people. Visit us": "Visit us",
+    "a broker with real expertise, real service and real offices,": "a broker with market expertise, personal service and offices you can walk into,",
+    "Work that matters to real clients": "Work our clients feel directly",
+    "Because we have real offices, you can sit down with us face to face.": "With offices in London, Beirut and Baalbek, you can sit down with us face to face.",
+    "real people, real follow-up and offices you can visit.": "people who follow up, and offices you can visit.",
+    "live markets and real client questions": "live markets and client questions",
+    "Real responsibility": "Responsibility from the start",
+    # G142: a list of cities reads as a list, not dot-separated tokens
+    "London · Beirut · Baalbek": "London, Beirut and Baalbek",
+    # G047: no fake 1.15s progress bar for an instant action; confirm straight away
+    'btn.classList.add("is-busy");\n      setTimeout(function () { btn.classList.remove("is-busy"); btn.classList.add("is-done"); finish(); }, 1150);':
+        'btn.classList.add("is-done"); finish();',
+    # G036-038: inline errors linked to their fields instead of browser bubbles
+    "form.reportValidity();": "if (window.wfxInlineErrors) window.wfxInlineErrors(form); else form.reportValidity();",
+    # G116: scroll-velocity tilt only for a fine pointer, skipped on touch
+    "if (tiltGrids.length && !RM) {": 'if (tiltGrids.length && !RM && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {',
+}
+FIELD_CSS = COMPACT_CSS + """
+/* ===== Field guide pass ===== */
+/* G026: balanced headings, no orphans in body copy */
+h1, h2, h3 { text-wrap: balance; }
+p, li { text-wrap: pretty; }
+/* G151: no generic blurry glow behind the hero copy */
+.hero__glow { display: none; }
+/* G150: no simulated "live" pulses; pins are static */
+.map__pin circle.ring { animation: none; opacity: .35; transform: scale(1.5); }
+.pill .dot { animation: none; }
+/* G159 + G100: reading content is there immediately; only card grids get a short, capped stagger */
+.js .reveal { opacity: 1; transform: none; transition: none; }
+.js .card.reveal:not(.is-in) { opacity: 0; transform: translateY(12px); }
+.js .card.reveal { transition: opacity .45s var(--ease), transform .45s var(--ease), border-color .3s, box-shadow .35s; transition-delay: calc(min(var(--i, 0), 4) * 50ms); }
+@media (prefers-reduced-motion: reduce) { .js .card.reveal:not(.is-in) { opacity: 1; transform: none; } }
+/* G021: tactile press, independent of the magnetic transform */
+.btn, .card--link { transition-property: transform, scale, background, border-color, box-shadow, color; }
+.btn:active, .card--link:active { scale: .96; transition-duration: .08s; }
+.btn[disabled], .btn[aria-disabled="true"] { opacity: .5; cursor: not-allowed; scale: 1; }
+/* G020: layered shadows instead of one flat blur */
+.btn--primary { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .28), 0 1px 2px rgba(0, 0, 0, .45), 0 8px 20px -8px rgba(217, 180, 90, .55); }
+.card { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .04), 0 1px 2px rgba(0, 0, 0, .35), 0 12px 32px -20px rgba(0, 0, 0, .8); }
+/* G051: header condenses on the way down, restores near the top (fixed, so no layout shift) */
+.nav { transition: background .3s, border-color .3s, backdrop-filter .3s, height .3s var(--ease); }
+.brand__logo { transition: height .3s var(--ease); }
+.nav.is-condensed { height: 56px; }
+.nav.is-condensed .brand__logo { height: 36px; }
+/* G083 + G050: sticky bar steps aside while typing; final content is never trapped under it */
+body.is-typing .sticky-cta { transform: translateY(140%); }
+.footer { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
+/* G093: checkmark draws in when the message is ready */
+.btn--progress.is-done .btn__done svg path { stroke-dasharray: 24; stroke-dashoffset: 24; animation: wfxCheck .4s var(--ease) .1s forwards; }
+@keyframes wfxCheck { to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) { .btn--progress.is-done .btn__done svg path { animation: none; stroke-dashoffset: 0; } .sk { animation: none; } }
+/* G036-038: inline field errors */
+.form .field__err, .field .field__err { font-size: .82rem; color: #ff8a8f; margin: 0; display: flex; gap: 6px; align-items: center; }
+.field [aria-invalid="true"] { border-color: #ff5c63; }
+.switch .field__err { flex-basis: 100%; }
+"""
+FIELD_JS = r"""
+/* ===== Field guide pass ===== */
+(function () {
+  /* G051: condense the header after 80px down, restore above 40px (hysteresis stops flicker) */
+  var nav = document.querySelector(".nav"), cond = false;
+  function onY() {
+    var y = window.scrollY;
+    if (!cond && y > 80) { cond = true; nav.classList.add("is-condensed"); }
+    else if (cond && y < 40) { cond = false; nav.classList.remove("is-condensed"); }
+  }
+  if (nav) { window.addEventListener("scroll", onY, { passive: true }); onY(); }
+
+  /* G083: hide the sticky bar while a field has focus (phone keyboard open) */
+  document.addEventListener("focusin", function (e) {
+    if (e.target.matches("input, textarea, select")) document.body.classList.add("is-typing");
+  });
+  document.addEventListener("focusout", function () { document.body.classList.remove("is-typing"); });
+
+  /* G036-038: inline errors, linked with aria-describedby, focus the first problem */
+  function msg(el) {
+    if (el.validity.valueMissing) return el.type === "checkbox" ? "Please tick this box to continue." : "Please fill in this field.";
+    if (el.validity.typeMismatch && el.type === "email") return "Enter an email address like name@example.com.";
+    return el.validationMessage;
+  }
+  function setErr(el) {
+    var id = el.id + "-err", box = document.getElementById(id);
+    if (el.checkValidity()) {
+      el.removeAttribute("aria-invalid");
+      if (box) box.remove();
+      var d = (el.getAttribute("aria-describedby") || "").replace(id, "").trim();
+      if (d) el.setAttribute("aria-describedby", d); else el.removeAttribute("aria-describedby");
+      return true;
+    }
+    if (!box) {
+      box = document.createElement("p"); box.className = "field__err"; box.id = id;
+      (el.closest(".field, .switch") || el.parentNode).appendChild(box);
+      var ds = el.getAttribute("aria-describedby");
+      el.setAttribute("aria-describedby", ds ? ds + " " + id : id);
+    }
+    box.textContent = msg(el);
+    el.setAttribute("aria-invalid", "true");
+    return false;
+  }
+  window.wfxInlineErrors = function (form) {
+    var first = null;
+    form.querySelectorAll("input, select, textarea").forEach(function (el) {
+      if (!el.willValidate) return;
+      if (!setErr(el) && !first) first = el;
+      if (!el.dataset.wfxWatch) {
+        el.dataset.wfxWatch = "1";
+        el.addEventListener(el.type === "checkbox" ? "change" : "input", function () { if (el.hasAttribute("aria-invalid")) setErr(el); });
+        el.addEventListener("blur", function () { if (el.hasAttribute("aria-invalid")) setErr(el); });
+      }
+    });
+    if (first) first.focus();
+  };
+})();
+"""
+ARROW = ICONS["arrow"]
+
+
+def strip_button_arrows(html):
+    # G141: arrows stay on links that move you forward ("Learn more"), not on action buttons
+    return re.sub(r'(<(a|button) class="btn[^"]*"[^>]*>(?:(?!</a>|</button>).)*?)\s*' + re.escape(ARROW), r"\1", html)
+
+
 VARIANTS = {
-    # name: (colour swaps, replacements applied after the swaps, extra CSS)
+    # name: (colour swaps, replacements applied after the swaps, extra CSS[, extra JS, html hook])
     "gold": (GOLD, {}, ""),
     "gold-green": (GOLD, GREEN_UP, ""),  # gold brand, green bullish candles
     "gold-green-compact": (GOLD, GREEN_UP, COMPACT_CSS),  # + 2-per-row card grids on phones
+    "field-guide": (GOLD, {**GREEN_UP, **FIELD_POST}, FIELD_CSS, FIELD_JS, strip_button_arrows),
 }
 
 
 def build_variant(name, spec):
-    colors, post, extra_css = spec
+    colors, post, extra_css = spec[:3]
+    extra_js = spec[3] if len(spec) > 3 else ""
+    html_hook = spec[4] if len(spec) > 4 else (lambda h: h)
     import shutil
     out = ROOT / name
     if out.exists():
@@ -362,9 +495,9 @@ def build_variant(name, spec):
         return text
 
     for f in ["assets/css/style.css", "assets/js/main.js"]:
-        (out / f).write_text(recolor((ROOT / f).read_text()) + (extra_css if f.endswith(".css") else ""))
+        (out / f).write_text(recolor((ROOT / f).read_text()) + (extra_css if f.endswith(".css") else extra_js))
     for f in ROOT.glob("*.html"):
-        html = recolor(f.read_text())
+        html = html_hook(recolor(f.read_text()))
         html = html.replace('<meta name="viewport"', '<meta name="robots" content="noindex">\n<meta name="viewport"', 1)
         html = html.replace(f'href="{SITE_URL}', f'href="{SITE_URL}{name}/').replace(f'content="{SITE_URL}', f'content="{SITE_URL}{name}/')
         (out / f.name).write_text(html)
